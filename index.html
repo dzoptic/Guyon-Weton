@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guyon Weton — Kalkulator Weton & Primbon Jawa</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel / Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            keraton: {
+              black: '#12110F',
+              charcoal: '#1C1A17',
+              card: '#FAF6EE',
+              cream: '#F3ECE0',
+              gold: '#D4AF37',
+              goldDark: '#A67C1E',
+              goldLight: '#F3E1A9',
+              ink: '#24201B',
+              muted: '#6B6257'
+            }
+          },
+          fontFamily: {
+            royal: ['"Playfair Display"', 'serif'],
+            cinzel: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Pola Batik Kawung Halus untuk Latar Belakang */
+    body {
+      background-color: #F4EFE6;
+      background-image: radial-gradient(rgba(184, 134, 11, 0.11) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(20, 20, 20, 0.05) 1.5px, #F4EFE6 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #24201B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Animasi lembut untuk Nyi Limbuk & Sampur */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+    }
+
+    @keyframes sampurSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .limbuk-float {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    .sampur-sway {
+      transform-origin: 130px 135px;
+      animation: sampurSway 3s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar & Transition */
+    .gold-border-glow {
+      box-shadow: 0 10px 30px -10px rgba(18, 17, 15, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.45);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-keraton-gold selection:text-keraton-black">
+
+  <!-- HEADER & HERO SECTION WITH NYI LIMBUK -->
+  <header class="bg-keraton-black text-keraton-card border-b-2 border-keraton-gold/60 relative overflow-hidden">
+    <!-- Ornamen Garis Batik Atas -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-keraton-goldDark via-keraton-gold to-keraton-goldDark"></div>
+
+    <!-- Pola Kawung Transparan di Hero -->
+    <svg class="absolute inset-0 w-full h-full opacity-[0.06] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="kawungPattern" width="48" height="48" patternUnits="userSpaceOnUse">
+          <circle cx="24" cy="0" r="14" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+          <circle cx="24" cy="48" r="14" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+          <circle cx="0" cy="24" r="14" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+          <circle cx="48" cy="24" r="14" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+          <circle cx="24" cy="24" r="3" fill="#D4AF37"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#kawungPattern)" />
+    </svg>
+
+    <div class="max-w-4xl mx-auto px-4 pt-5 pb-7 sm:py-8 relative z-10">
+      <!-- Top Brand Bar -->
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-keraton-gold/15 border border-keraton-gold text-keraton-gold font-cinzel font-bold text-lg">
+            ꦒ
+          </span>
+          <div>
+            <h1 class="font-cinzel text-xl sm:text-2xl font-bold tracking-wider text-keraton-gold leading-none">
+              GUYON WETON
+            </h1>
+            <p class="text-[11px] sm:text-xs text-keraton-goldLight/80 tracking-wide mt-0.5">
+              Primbon Digital &bull; Abdi Dalem Nyi Limbuk
+            </p>
+          </div>
+        </div>
+
+        <div id="todayPasaranPill" class="text-right bg-keraton-charcoal/90 border border-keraton-gold/40 rounded-xl px-3 py-1.5">
+          <p class="text-[10px] uppercase tracking-wider text-keraton-goldLight/70">Dinten Punika</p>
+          <p id="todayJavaneseDate" class="text-xs sm:text-sm font-semibold text-keraton-gold">Memuat...</p>
+        </div>
+      </div>
+
+      <!-- Mascot & Butler Speech Bubble -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 bg-keraton-charcoal/85 border border-keraton-gold/35 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+        <!-- Custom Simplified Chibi Nyi Limbuk SVG (Black & Gold Kebaya + Subtle Gold Sequins) -->
+        <div class="relative shrink-0">
+          <div class="w-32 h-36 sm:w-36 sm:h-40 flex items-center justify-center limbuk-float">
+            <svg id="nyiLimbukSvg" viewBox="0 0 260 280" class="w-full h-full drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)]" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ground Shadow -->
+              <ellipse cx="130" cy="264" rx="52" ry="8" fill="#D4AF37" opacity="0.22" />
+
+              <!-- Flowing Gold Sampur (Left/Back) -->
+              <g class="sampur-sway">
+                <path d="M102 135 C72 145, 42 152, 24 142 C18 162, 34 176, 56 172 C78 168, 94 155, 108 148 Z" fill="#D4AF37" stroke="#12110F" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M27 154 C44 162, 68 158, 92 146" fill="none" stroke="#FFF2B2" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+              </g>
+
+              <!-- Flowing Gold Sampur (Right/Raised Hand) -->
+              <g class="sampur-sway">
+                <path d="M158 136 C182 146, 206 132, 218 104 C228 116, 232 136, 224 148 C216 144, 214 134, 212 124 C198 148, 178 158, 152 148 Z" fill="#E5C158" stroke="#12110F" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Sanggul (Javanese Hair Bun) -->
+              <circle cx="96" cy="76" r="24" fill="#1C1917" stroke="#12110F" stroke-width="2.5"/>
+              <!-- Gold Tusuk Konde (Hairpin) -->
+              <line x1="94" y1="68" x2="72" y2="42" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="70" cy="40" r="5" fill="#D4AF37" stroke="#12110F" stroke-width="1.5"/>
+              <circle cx="67" cy="37" r="2" fill="#FFF3B8"/>
+              <!-- Jasmine Flowers (Melati) -->
+              <g fill="#FFFDF7" stroke="#D4AF37" stroke-width="1">
+                <circle cx="84" cy="84" r="4.5"/>
+                <circle cx="88" cy="92" r="4.5"/>
+                <circle cx="95" cy="97" r="4"/>
+              </g>
+
+              <!-- Feet / Selop Hitam Emas -->
+              <ellipse cx="114" cy="260" rx="14" ry="6" fill="#141414" stroke="#D4AF37" stroke-width="1.2"/>
+              <ellipse cx="144" cy="260" rx="14" ry="6" fill="#141414" stroke="#D4AF37" stroke-width="1.2"/>
+
+              <!-- Kain Jarik Batik Parang (Dark Brown/Black + Gold Vertical Stripe) -->
+              <path d="M92 174 C88 206, 94 238, 102 256 L156 256 C164 238, 168 206, 164 174 Z" fill="#2B2118" stroke="#12110F" stroke-width="2.5"/>
+              <!-- Subtle Parang Diagonal Lines -->
+              <g stroke="#8C6B32" stroke-width="2" stroke-linecap="round" opacity="0.75">
+                <path d="M98 188 L114 202"/>
+                <path d="M96 208 L116 225"/>
+                <path d="M100 228 L118 244"/>
+                <path d="M142 188 L158 202"/>
+                <path d="M140 208 L160 225"/>
+                <path d="M138 228 L156 244"/>
+              </g>
+              <!-- Center Wiru & Gold Vertical Accent -->
+              <rect x="123" y="175" width="9" height="80" fill="#141414"/>
+              <rect x="132" y="175" width="6" height="80" fill="#D4AF37"/>
+
+              <!-- Torso / Kebaya Hitam Emas -->
+              <path d="M98 118 C88 134, 84 162, 86 184 L126 190 L132 190 L170 184 C172 162, 168 134, 158 118 Z" fill="#181715" stroke="#12110F" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Kebaya Kutubaru Neckline -->
+              <path d="M114 118 L114 188 M142 118 L142 188" stroke="#D4AF37" stroke-width="1.8"/>
+              <path d="M114 134 Q128 142 142 134" fill="none" stroke="#D4AF37" stroke-width="1.8"/>
+              <!-- Gold Edge Trim & Subtle Sequin Dots (Payet Tipis) -->
+              <path d="M88 181 L125 187 M133 187 L168 181" stroke="#D4AF37" stroke-width="1.8"/>
+              <g fill="#F6DC7A">
+                <circle cx="110" cy="126" r="1.4"/><circle cx="110" cy="136" r="1.4"/><circle cx="110" cy="146" r="1.4"/><circle cx="110" cy="156" r="1.4"/><circle cx="110" cy="166" r="1.4"/><circle cx="110" cy="176" r="1.4"/>
+                <circle cx="146" cy="126" r="1.4"/><circle cx="146" cy="136" r="1.4"/><circle cx="146" cy="146" r="1.4"/><circle cx="146" cy="156" r="1.4"/><circle cx="146" cy="166" r="1.4"/><circle cx="146" cy="176" r="1.4"/>
+                <circle cx="94" cy="177" r="1.4"/><circle cx="102" cy="179" r="1.4"/><circle cx="118" cy="182" r="1.4"/>
+                <circle cx="138" cy="182" r="1.4"/><circle cx="154" cy="179" r="1.4"/><circle cx="162" cy="177" r="1.4"/>
+              </g>
+
+              <!-- Gold Waist Belt (Stagen / Sabuk Emas) -->
+              <path d="M92 162 Q128 170 164 162 L163 171 Q128 179 93 171 Z" fill="#D4AF37" stroke="#12110F" stroke-width="1.8"/>
+
+              <!-- Left Arm (Graceful Dance Pose in front of chest - Ngithing) -->
+              <path d="M98 122 C80 132, 78 152, 94 158 C104 162, 114 154, 118 144" fill="#181715" stroke="#12110F" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Cuff Gold Dots -->
+              <circle cx="111" cy="146" r="1.4" fill="#F6DC7A"/>
+              <circle cx="114" cy="151" r="1.4" fill="#F6DC7A"/>
+              <!-- Right/Front Hand -->
+              <g fill="#F8C8A8" stroke="#12110F" stroke-width="1.8">
+                <circle cx="121" cy="140" r="7"/>
+                <path d="M121 134 L123 123" stroke-linecap="round"/>
+                <path d="M125 136 L130 127" stroke-linecap="round"/>
+                <circle cx="126" cy="141" r="2.5" fill="none"/>
+              </g>
+
+              <!-- Right Arm (Raised holding Sampur) -->
+              <path d="M158 122 C178 126, 196 116, 206 98" fill="none" stroke="#181715" stroke-width="16" stroke-linecap="round"/>
+              <path d="M158 122 C178 126, 196 116, 206 98" fill="none" stroke="#12110F" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Cuff Gold Dots -->
+              <circle cx="199" cy="103" r="1.5" fill="#F6DC7A"/>
+              <circle cx="203" cy="107" r="1.5" fill="#F6DC7A"/>
+              <!-- Raised Hand -->
+              <g fill="#F8C8A8" stroke="#12110F" stroke-width="1.8">
+                <circle cx="210" cy="92" r="7"/>
+                <path d="M210 86 L211 75" stroke-linecap="round"/>
+                <path d="M214 88 L220 79" stroke-linecap="round"/>
+              </g>
+
+              <!-- Head (Youthful Chibi Proportion) -->
+              <ellipse cx="128" cy="84" rx="34" ry="30" fill="#F8C8A8" stroke="#12110F" stroke-width="2.5"/>
+
+              <!-- Javanese Hairline (Paes / Gelung) -->
+              <path d="M94 82 C92 56, 110 46, 128 48 C146 46, 164 56, 162 82 C158 68, 148 64, 138 66 C133 67, 130 63, 128 63 C126 63, 123 67, 118 66 C108 64, 98 68, 94 82 Z" fill="#1C1917" stroke="#12110F" stroke-width="2"/>
+
+              <!-- Eyebrows -->
+              <path d="M108 74 Q115 71 121 74" fill="none" stroke="#1C1917" stroke-width="2" stroke-linecap="round"/>
+              <path d="M135 74 Q141 71 148 74" fill="none" stroke="#1C1917" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Eyes (Dynamic Expression Group) -->
+              <g id="limbukEyesNormal">
+                <circle cx="115" cy="83" r="4.2" fill="#1C1917"/>
+                <circle cx="113.8" cy="81.5" r="1.5" fill="#FFFFFF"/>
+                <circle cx="141" cy="83" r="4.2" fill="#1C1917"/>
+                <circle cx="139.8" cy="81.5" r="1.5" fill="#FFFFFF"/>
+              </g>
+              <g id="limbukEyesHappy" class="hidden">
+                <path d="M110 84 Q115 78 120 84" fill="none" stroke="#1C1917" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M136 84 Q141 78 146 84" fill="none" stroke="#1C1917" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Rosy Cheeks -->
+              <ellipse cx="106" cy="91" rx="5.5" ry="3.2" fill="#F28B82" opacity="0.65"/>
+              <ellipse cx="150" cy="91" rx="5.5" ry="3.2" fill="#F28B82" opacity="0.65"/>
+
+              <!-- Smile -->
+              <path id="limbukMouth" d="M122 94 Q128 100 134 94" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span id="limbukMoodBadge" class="block text-center text-[11px] font-semibold bg-keraton-gold text-keraton-black px-2.5 py-0.5 rounded-full shadow -mt-1 mx-auto w-max">
+            Nyi Limbuk &bull; Siap Ngabdi
+          </span>
+        </div>
+
+        <!-- Butler Speech Bubble -->
+        <div class="flex-1 text-center sm:text-left">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-keraton-gold uppercase tracking-wider mb-1.5">
+            <span>✦</span>
+            <span>Pitutur Abdi Dalem</span>
+          </div>
+          <div class="bg-keraton-black/75 border border-keraton-gold/30 rounded-2xl p-3.5 sm:p-4 relative">
+            <div id="butlerSpeechText">
+              <p class="text-sm sm:text-[15px] leading-relaxed text-keraton-card font-medium">
+                “Sugeng rawuh wonten ing <strong class="text-keraton-gold">Guyon Weton</strong>, Ndoro! Kula pun <strong>Nyi Limbuk</strong>, abdi dalem panjenengan. Monggo dipun-priksani weton piyambak utawi ngukur kecocokan kalih ingkang dipun-tresnani—mboten sah tegang, punika namung kagem gegojegan saha nguri-uri kabudayan Jawi!”
+              </p>
+              <p class="text-xs sm:text-[13px] leading-relaxed text-keraton-goldLight/65 italic mt-2 pt-2 border-t border-keraton-gold/20">
+                “Selamat datang di Guyon Weton, Tuan/Nyonya! Saya Nyi Limbuk, pelayan setia Anda. Silakan periksa weton sendiri atau ukur kecocokan dengan orang terkasih—tidak usah tegang, ini hanya untuk bersenang-senang dan melestarikan budaya Jawa!”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- MODE TABS -->
+    <div class="bg-keraton-black p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 shadow-md border border-keraton-gold/40">
+      <button id="tabPersonalBtn" type="button" onclick="switchTab('personal')"
+        class="py-3 px-3 sm:px-5 rounded-xl font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-keraton-gold text-keraton-black shadow">
+        <span>👤</span>
+        <span>Cek Weton Kula</span>
+      </button>
+      <button id="tabMatchBtn" type="button" onclick="switchTab('match')"
+        class="py-3 px-3 sm:px-5 rounded-xl font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 text-keraton-goldLight hover:bg-keraton-charcoal">
+        <span>💞</span>
+        <span>Cek Kecocokan</span>
+      </button>
+    </div>
+
+    <!-- PANEL 1: CEK WETON PRIBADI -->
+    <section id="panelPersonal" class="space-y-6 fade-in">
+      <div class="bg-keraton-card rounded-2xl p-5 sm:p-6 border border-keraton-gold/50 gold-border-glow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-keraton-gold/25">
+          <div>
+            <h2 class="font-royal text-xl sm:text-2xl font-bold text-keraton-black">Priksa Weton & Parasan</h2>
+            <p class="text-xs sm:text-sm text-keraton-muted">Isi asma kaliyan tanggal wiyosan (lahir) panjenengan, Ndoro.</p>
+          </div>
+          <button type="button" onclick="fillDemoPersonal()"
+            class="self-start sm:self-auto text-xs font-semibold px-3 py-1.5 rounded-lg bg-keraton-cream hover:bg-keraton-gold/25 text-keraton-ink border border-keraton-gold/40 transition">
+            ✨ Contoh Acak
+          </button>
+        </div>
+
+        <form id="personalForm" onsubmit="handlePersonalSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="personalName" class="block text-xs font-bold uppercase tracking-wider text-keraton-ink mb-1.5">
+              Asma / Panggilan (Opsional)
+            </label>
+            <input id="personalName" type="text" placeholder="Contoh: Raden Mas Budi (Default: Ndoro)"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-keraton-gold/40 focus:outline-none focus:ring-2 focus:ring-keraton-gold text-sm" />
+          </div>
+
+          <div>
+            <label for="personalDob" class="block text-xs font-bold uppercase tracking-wider text-keraton-ink mb-1.5">
+              Tanggal Lahir <span class="text-red-600">*</span>
+            </label>
+            <input id="personalDob" type="date" required
+              class="w-full px-4 py-3 rounded-xl bg-white border border-keraton-gold/40 focus:outline-none focus:ring-2 focus:ring-keraton-gold text-sm" />
+          </div>
+
+          <div class="sm:col-span-2 pt-1">
+            <button type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-keraton-black hover:bg-keraton-charcoal text-keraton-gold font-bold text-sm sm:text-base border border-keraton-gold shadow-md transition flex items-center justify-center gap-2 active:scale-[0.99]">
+              <span>📜</span>
+              <span>Hitung Weton & Watak Kula</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RESULT CARD: PERSONAL -->
+      <div id="personalResultContainer" class="hidden fade-in"></div>
+    </section>
+
+    <!-- PANEL 2: CEK KECOCOKAN HUBUNGAN -->
+    <section id="panelMatch" class="hidden space-y-6 fade-in">
+      <div class="bg-keraton-card rounded-2xl p-5 sm:p-6 border border-keraton-gold/50 gold-border-glow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-keraton-gold/25">
+          <div>
+            <h2 class="font-royal text-xl sm:text-2xl font-bold text-keraton-black">Cocok-cocokan Neptu & Relasi</h2>
+            <p class="text-xs sm:text-sm text-keraton-muted">Bandingaken weton kalih pasangan, gebetan, sahabat, utawi rekan kerja.</p>
+          </div>
+          <button type="button" onclick="fillDemoMatch()"
+            class="self-start sm:self-auto text-xs font-semibold px-3 py-1.5 rounded-lg bg-keraton-cream hover:bg-keraton-gold/25 text-keraton-ink border border-keraton-gold/40 transition">
+            ✨ Contoh Pasangan
+          </button>
+        </div>
+
+        <form id="matchForm" onsubmit="handleMatchSubmit(event)" class="space-y-5">
+          <!-- Jenis Relasi Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-keraton-ink mb-2">
+              Jenis Hubungan / Relasi
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="relationType" value="pasangan" checked class="peer sr-only" />
+                <div class="p-2.5 sm:p-3 text-center rounded-xl border border-keraton-gold/40 bg-white peer-checked:bg-keraton-black peer-checked:text-keraton-gold peer-checked:border-keraton-gold transition text-xs sm:text-sm font-semibold">
+                  💕 Pasangan / Gebetan
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="relationType" value="sahabat" class="peer sr-only" />
+                <div class="p-2.5 sm:p-3 text-center rounded-xl border border-keraton-gold/40 bg-white peer-checked:bg-keraton-black peer-checked:text-keraton-gold peer-checked:border-keraton-gold transition text-xs sm:text-sm font-semibold">
+                  🤝 Konco Kenthel
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="relationType" value="rekan" class="peer sr-only" />
+                <div class="p-2.5 sm:p-3 text-center rounded-xl border border-keraton-gold/40 bg-white peer-checked:bg-keraton-black peer-checked:text-keraton-gold peer-checked:border-keraton-gold transition text-xs sm:text-sm font-semibold">
+                  💼 Rekan Kerja
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Two Person Inputs -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Person 1 -->
+            <div class="bg-keraton-cream/70 p-4 rounded-xl border border-keraton-gold/30 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-keraton-goldDark">
+                <span class="w-5 h-5 rounded-full bg-keraton-black text-keraton-gold inline-flex items-center justify-center text-[11px]">1</span>
+                <span>Pihak Kapisan (Ndoro)</span>
+              </div>
+              <div>
+                <input id="p1Name" type="text" placeholder="Nama Pihak 1 (Default: Ndoro)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-keraton-gold/40 focus:outline-none focus:ring-2 focus:ring-keraton-gold text-sm" />
+              </div>
+              <div>
+                <input id="p1Dob" type="date" required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-keraton-gold/40 focus:outline-none focus:ring-2 focus:ring-keraton-gold text-sm" />
+              </div>
+            </div>
+
+            <!-- Person 2 -->
+            <div class="bg-keraton-cream/70 p-4 rounded-xl border border-keraton-gold/30 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-keraton-goldDark">
+                <span class="w-5 h-5 rounded-full bg-keraton-black text-keraton-gold inline-flex items-center justify-center text-[11px]">2</span>
+                <span>Pihak Kaping Kalih (Si Dia)</span>
+              </div>
+              <div>
+                <input id="p2Name" type="text" placeholder="Nama Pihak 2 (Default: Si Dia)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-keraton-gold/40 focus:outline-none focus:ring-2 focus:ring-keraton-gold text-sm" />
+              </div>
+              <div>
+                <input id="p2Dob" type="date" required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-keraton-gold/40 focus:outline-none focus:ring-2 focus:ring-keraton-gold text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-keraton-black hover:bg-keraton-charcoal text-keraton-gold font-bold text-sm sm:text-base border border-keraton-gold shadow-md transition flex items-center justify-center gap-2 active:scale-[0.99]">
+            <span>⚖️</span>
+            <span>Hitung Kecocokan Neptu</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- RESULT CARD: MATCH -->
+      <div id="matchResultContainer" class="hidden fade-in"></div>
+    </section>
+
+    <!-- LOCAL HISTORY: CATHETAN TERAKHIR -->
+    <section id="historySection" class="bg-keraton-card/90 rounded-2xl p-4 sm:p-5 border border-keraton-gold/35">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🗂️</span>
+          <h3 class="font-royal font-bold text-base sm:text-lg text-keraton-black">Cathetan Terakhir</h3>
+        </div>
+        <button id="clearHistoryBtn" type="button" onclick="clearHistory()"
+          class="hidden text-xs font-semibold text-red-700 hover:underline px-2 py-1">
+          Hapus Riwayat
+        </button>
+      </div>
+      <div id="historyList" class="text-xs sm:text-sm text-keraton-muted">
+        Dereng wonten cathetan, Ndoro. Monggo cobi etung weton rumiyin!
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER & CULTURAL DISCLAIMER -->
+  <footer class="bg-keraton-black text-keraton-card/80 border-t border-keraton-gold/40 py-6 px-4 mt-8">
+    <div class="max-w-4xl mx-auto text-center space-y-2">
+      <p class="font-cinzel text-sm font-bold text-keraton-gold tracking-wider">GUYON WETON</p>
+      <p class="text-xs leading-relaxed max-w-2xl mx-auto text-keraton-card/75">
+        <strong>Cathetan Budaya:</strong> Aplikasi punika dipun-damel kagem sarana hiburan, refleksi diri, saha nguri-uri kawruh budaya Jawi. Nasib, rezeki, lan harmoni sesrawungan tetep gumantung dhumateng ikhtiar, komunikasi, lan kersaning Gusti Ingkang Maha Agung.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL: BAGIKAN KE IG STORY (9:16 CANVAS GENERATOR) -->
+  <div id="igModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-keraton-card border-2 border-keraton-gold rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-keraton-gold/30 pb-3">
+        <div>
+          <h3 class="font-royal font-bold text-lg text-keraton-black">Kartu IG Story (9:16)</h3>
+          <p class="text-xs text-keraton-muted">Siap dipun-pameraken dhateng Instagram Story, Ndoro!</p>
+        </div>
+        <button type="button" onclick="closeIgModal()"
+          class="w-9 h-9 rounded-full bg-keraton-black text-keraton-gold flex items-center justify-center font-bold hover:opacity-85">
+          ✕
+        </button>
+      </div>
+
+      <!-- Canvas Preview Wrapper -->
+      <div class="flex justify-center bg-keraton-black/95 rounded-xl p-3 border border-keraton-gold/40">
+        <canvas id="igStoryCanvas" width="1080" height="1920" class="max-h-[54vh] w-auto rounded-lg shadow-lg border border-keraton-gold/50"></canvas>
+      </div>
+
+      <!-- Status / Toast Feedback inside Modal -->
+      <div id="igModalFeedback" class="hidden text-xs text-center font-medium bg-keraton-gold/20 text-keraton-ink border border-keraton-gold/50 rounded-xl px-3 py-2"></div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" onclick="downloadIgImage()"
+          class="py-3 px-4 rounded-xl bg-keraton-black hover:bg-keraton-charcoal text-keraton-gold font-bold text-xs sm:text-sm border border-keraton-gold flex items-center justify-center gap-2 transition">
+          <span>⬇️</span>
+          <span>Simpan Gambar (.PNG)</span>
+        </button>
+        <button type="button" onclick="shareIgNative()"
+          class="py-3 px-4 rounded-xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition">
+          <span>📸</span>
+          <span>Share Langsung (HP)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. JAVANESE CALENDAR & WETON CALCULATION ENGINE (UTC-ACCURATE)
+     * =========================================================================
+     * Reference Anchor:
+     * 1970-01-01 (UTC) = Thursday (Kamis) + Wage.
+     * Verification:
+     * 2026-12-07 is Monday (Senin).
+     * UTC days between 1970-01-01 and 2026-12-07 = 20,794 days.
+     * (20794 % 5 + 5) % 5 = 4 -> Index 4 in ['Wage', 'Kliwon', 'Legi', 'Pahing', 'Pon'] = 'Pon'.
+     * Result: Senin Pon!
+     */
+    const DINTEN_LIST = [
+      { name: 'Minggu', neptu: 5 },
+      { name: 'Senin', neptu: 4 },
+      { name: 'Selasa', neptu: 3 },
+      { name: 'Rabu', neptu: 7 },
+      { name: 'Kamis', neptu: 8 },
+      { name: 'Jumat', neptu: 6 },
+      { name: 'Sabtu', neptu: 9 }
+    ];
+
+    const PASARAN_EPOCH_OFFSET = [
+      { name: 'Wage', neptu: 4 },   // 0: 1970-01-01
+      { name: 'Kliwon', neptu: 8 }, // 1
+      { name: 'Legi', neptu: 5 },   // 2
+      { name: 'Pahing', neptu: 9 }, // 3
+      { name: 'Pon', neptu: 7 }     // 4
+    ];
+
+    const BULAN_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    function parseYmdToUtcMs(ymdString) {
+      const [y, m, d] = ymdString.split('-').map(Number);
+      return Date.UTC(y, m - 1, d);
+    }
+
+    function calculateWeton(ymdString) {
+      const utcMs = parseYmdToUtcMs(ymdString);
+      const dt = new Date(utcMs);
+      const dayIndex = dt.getUTCDay(); // 0 = Sunday (Minggu) .. 6 = Saturday (Sabtu)
+      const daysSinceEpoch = Math.floor(utcMs / 86400000);
+      const pasaranIndex = ((daysSinceEpoch % 5) + 5) % 5;
+
+      const dinten = DINTEN_LIST[dayIndex];
+      const pasaran = PASARAN_EPOCH_OFFSET[pasaranIndex];
+      const totalNeptu = dinten.neptu + pasaran.neptu;
+
+      // Calculate Next Selapanan (35-day cycle from today in Asia/Jakarta)
+      const nowJakarta = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+      const todayUtcMs = Date.UTC(nowJakarta.getFullYear(), nowJakarta.getMonth(), nowJakarta.getDate());
+      const diffDays = Math.floor((todayUtcMs - utcMs) / 86400000);
+      let daysUntilSelapanan;
+      if (diffDays < 0) {
+        daysUntilSelapanan = Math.abs(diffDays);
+      } else {
+        const mod = diffDays % 35;
+        daysUntilSelapanan = mod === 0 ? 0 : 35 - mod;
+      }
+      const nextSelapananDate = new Date(todayUtcMs + daysUntilSelapanan * 86400000);
+
+      return {
+        ymd: ymdString,
+        formattedDate: `${dt.getUTCDate()} ${BULAN_ID[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`,
+        dinten: dinten.name,
+        dintenNeptu: dinten.neptu,
+        pasaran: pasaran.name,
+        pasaranNeptu: pasaran.neptu,
+        wetonName: `${dinten.name} ${pasaran.name}`,
+        totalNeptu,
+        daysUntilSelapanan,
+        nextSelapananFormatted: `${nextSelapananDate.getUTCDate()} ${BULAN_ID[nextSelapananDate.getUTCMonth()]} ${nextSelapananDate.getUTCFullYear()}`
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 1B. WEDDING AUSPICIOUS DATE ENGINE (DINTEN SAE PAWIWAHAN)
+     *     Using Classical Javanese "Sri, Lungguh, Gedhong, Loro, Pati" (Mod 5)
+     *     Formula: (Neptu Mempelai 1 + Neptu Mempelai 2 + Neptu Hari Nikah) % 5
+     * =========================================================================
+     */
+    const PAWIWAHAN_MOD5 = {
+      1: {
+        name: 'SRI',
+        quality: 'Utami Sanget',
+        badge: 'bg-emerald-950 text-emerald-200 border-emerald-400',
+        descJawa: 'Pratandha rezeki mili lancar, bale wisma tansah kaparingan kaberkahan, saha gampil pikantuk katentreman.',
+        descId: 'Pertanda rezeki mengalir lancar, rumah tangga selalu dilimpahi keberkahan, serta mudah meraih ketenteraman.'
+      },
+      2: {
+        name: 'LUNGGUH',
+        quality: 'Sae & Kajen',
+        badge: 'bg-keraton-black text-keraton-gold border-keraton-gold',
+        descJawa: 'Pratandha drajat inggil, dipun-ajeni ing masyarakat, saha gampil anggenipun mujudaken gegayuhan kulawarga.',
+        descId: 'Pertanda derajat terhormat, disegani di masyarakat, serta dimudahkan dalam mewujudkan cita-cita keluarga.'
+      },
+      3: {
+        name: 'GEDHONG',
+        quality: 'Sae & Mapan',
+        badge: 'bg-amber-950 text-amber-200 border-amber-400',
+        descJawa: 'Pratandha kecukupan sandhang, pangan, papan, saha gampil anggenipun mbangun kamapanan kulawarga.',
+        descId: 'Pertanda kecukupan sandang, pangan, papan, serta dimudahkan dalam membangun kemapanan keluarga.'
+      }
+    };
+
+    function findAuspiciousWeddingDates(combinedCoupleNeptu, year, monthIndex) {
+      const daysInMonth = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+      const nowJakarta = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+      const todayUtcMs = Date.UTC(nowJakarta.getFullYear(), nowJakarta.getMonth(), nowJakarta.getDate());
+
+      const goodDates = [];
+      for (let day = 1; day <= daysInMonth; day++) {
+        const utcMs = Date.UTC(year, monthIndex, day);
+        if (utcMs < todayUtcMs) continue; // Lewati tanggal yang sudah berlalu
+
+        const yyyy = year;
+        const mm = String(monthIndex + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        const wetonInfo = calculateWeton(`${yyyy}-${mm}-${dd}`);
+
+        const totalAll = combinedCoupleNeptu + wetonInfo.totalNeptu;
+        const rem5 = totalAll % 5 === 0 ? 5 : totalAll % 5;
+
+        // Pilih hanya kategori baik: 1 (Sri), 2 (Lungguh), 3 (Gedhong)
+        if (rem5 === 1 || rem5 === 2 || rem5 === 3) {
+          const isWeekend = wetonInfo.dinten === 'Sabtu' || wetonInfo.dinten === 'Minggu';
+          goodDates.push({
+            ...wetonInfo,
+            totalAll,
+            rem5,
+            category: PAWIWAHAN_MOD5[rem5],
+            isWeekend
+          });
+        }
+      }
+
+      // Prioritaskan akhir pekan (Sabtu/Minggu) lalu urutkan tanggal
+      goodDates.sort((a, b) => {
+        if (a.isWeekend !== b.isWeekend) return a.isWeekend ? -1 : 1;
+        return a.ymd.localeCompare(b.ymd);
+      });
+
+      return goodDates;
+    }
+
+    /**
+     * =========================================================================
+     * 2. PRIMBON DATA: PARASAN (INDIVIDUAL) & PEMBAGIAN 8 (COMPATIBILITY)
+     *    FULL JAVANESE + INDONESIAN TRANSLATION SUBTITLES
+     * =========================================================================
+     */
+    const PARASAN_DATA = {
+      7: {
+        title: 'Satriya Wirang',
+        elementJawa: 'Satriya Tangguh & Mandhiri',
+        elementId: 'Ksatria Tangguh & Mandiri',
+        summaryJawa: 'Gadhah manah ingkang tatag, remen ngulandara pados kawruh enggal, saha mandhiri. Sanadyan kadang kala katingal anteng utawi angel dipun-badhe, piyambakipun setya dhumateng prinsip.',
+        summaryId: 'Memiliki hati yang tabah, suka bertualang mencari wawasan baru, dan mandiri. Meski terkadang tampak tenang atau sulit ditebak, ia setia pada prinsip.',
+        strengths: [
+          { jawa: 'Mandhiri lan gampil nyesuaikaken kawontenan', id: 'Mandiri dan mudah menyesuaikan keadaan' },
+          { jawa: 'Gadhah prinsip kiat saha mboten remen ngrepoti liyan', id: 'Punya prinsip kuat serta tidak suka merepotkan orang lain' },
+          { jawa: 'Tatag ngadhepi pacoban gesang', id: 'Tabah menghadapi ujian kehidupan' }
+        ],
+        watchOut: [
+          { jawa: 'Kadang kala angel dipun-ajak kompromi', id: 'Terkadang sulit diajak berkompromi' },
+          { jawa: 'Gampil bosen kalih padamelan ingkang ajeg', id: 'Mudah bosan dengan rutinitas yang monoton' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Wah, Ndoro ${name} (${weton}) punika neptunipun 7, mlebet parasan Satriya Wirang. Tiyangipun mandhiri lan bebas kados angin—nanging nek sampun tresna lan setya, mboten bakal mblenjani janji!`,
+          id: `Wah, Tuan/Nyonya ${name} (${weton}) ini neptunya 7, masuk kategori Satriya Wirang. Orangnya mandiri dan bebas seperti angin—namun jika sudah sayang dan setia, tidak akan mengingkari janji!`
+        })
+      },
+      8: {
+        title: 'Lakuning Geni',
+        elementJawa: 'Latuning Semangat & Kendel',
+        elementId: 'Api Semangat & Pemberani',
+        summaryJawa: 'Gadhah semangat ingkang makantar-kantar, tegas, saha enggal tumindak. Rawuhipun saged nguripaken swasana, namung kedah ngatos-atos ngempet duka nalika manah nembe panas.',
+        summaryId: 'Memiliki semangat yang berkobar-kobar, tegas, dan cepat bertindak. Kehadirannya menghidupkan suasana, namun perlu berhati-hati menahan amarah saat hati sedang panas.',
+        strengths: [
+          { jawa: 'Tegas saha kendel mendhet keputusan', id: 'Tegas dan berani mengambil keputusan' },
+          { jawa: 'Kebak semangat lan tansah gesit', id: 'Penuh semangat dan selalu gesit' },
+          { jawa: 'Blaka suta lan jujur punapa wontenipun', id: 'Terus terang dan jujur apa adanya' }
+        ],
+        watchOut: [
+          { jawa: 'Gampil kesulut emosi sakedhap', id: 'Mudah tersulut emosi sesaat' },
+          { jawa: 'Tembungipun kadang kala keladuk pedhes nalika duka', id: 'Ucapannya terkadang terlalu pedas saat marah' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Waduh, Ndoro ${name} (${weton}) gadhah neptu 8, watakipun Lakuning Geni! Semangatipun makantar-kantar lan tegas—kantun ngatos-atos mawon, menawi nembe panas ampun langsung mbales pesen, ngunjuk es teh rumiyin!`,
+          id: `Waduh, Tuan/Nyonya ${name} (${weton}) punya neptu 8, wataknya Lakuning Geni! Semangatnya berkobar-kobar dan tegas—tinggal berhati-hati saja, bila sedang panas jangan langsung membalas pesan, minum es teh dulu!`
+        })
+      },
+      9: {
+        title: 'Lakuning Angin',
+        elementJawa: 'Maruta Luwes & Lincah',
+        elementId: 'Angin Luwes & Lincah',
+        summaryJawa: 'Luwes ing pasrawungan, pinter maos kahanan, saha enggal raket kalih sinten kemawon. Pikiripun encer lan kebak gagasan enggal, sanadyan kadang kala gampil pindhah kawigatosan.',
+        summaryId: 'Luwes dalam pergaulan, pandai membaca situasi, dan cepat akrab dengan siapa saja. Pikirannya encer dan penuh gagasan baru, meski terkadang mudah berpindah perhatian.',
+        strengths: [
+          { jawa: 'Supel saha gampil akrab kalih tiyang enggal', id: 'Supel dan mudah akrab dengan orang baru' },
+          { jawa: 'Enggal tanggap lan gesit tumindak', id: 'Cepat tanggap dan gesit bertindak' },
+          { jawa: 'Gadhah kathah gagasan kreatif', id: 'Memiliki banyak gagasan kreatif' }
+        ],
+        watchOut: [
+          { jawa: 'Kadang kala gampil goyah pendirianipun', id: 'Terkadang mudah goyah pendiriannya' },
+          { jawa: 'Kirang betah wonten satunggal panggenan dangu-dangu', id: 'Kurang betah berada di satu tempat lama-lama' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Ndoro ${name} (${weton}) neptunipun 9, Lakuning Angin! Pinter sanget nyairaken swasana lan gampang akrab kalih sinten mawon. Ning inggih punika, kadang pikire cepet pindhah kados notifikasi diskon tanggal kembar.`,
+          id: `Tuan/Nyonya ${name} (${weton}) neptunya 9, Lakuning Angin! Pandai sekali mencairkan suasana dan mudah akrab dengan siapa saja. Tapi ya itu, kadang pikirannya cepat berpindah seperti notifikasi diskon tanggal kembar.`
+        })
+      },
+      10: {
+        title: 'Sumur Sinaba',
+        elementJawa: 'Sumber Kawruh & Pitutur',
+        elementId: 'Sumber Ilmu & Nasihat',
+        summaryJawa: 'Dados panggenan tiyang sanes nyuwun pitutur amargi pamikiripun wening, cerdas, lan solutif. Anteng ngadhepi prakawis, sanadyan kadang kala kirang remen dipun-kritik.',
+        summaryId: 'Menjadi tempat orang lain meminta nasihat karena pemikirannya jernih, cerdas, dan solutif. Tenang menghadapi masalah, meski terkadang kurang suka dikritik.',
+        strengths: [
+          { jawa: 'Cerdas saha pinter paring solusi', id: 'Cerdas dan pandai memberi solusi' },
+          { jawa: 'Anteng lan wening nalika ngadhepi tekanan', id: 'Tenang dan jernih saat menghadapi tekanan' },
+          { jawa: 'Asring dados panggenan curhat kanca', id: 'Sering menjadi tempat curhat teman' }
+        ],
+        watchOut: [
+          { jawa: 'Radi kaku manahipun menawi dipun-nuturi', id: 'Agak keras hati bila dinasihati balik' },
+          { jawa: 'Remen nyimpen gagasan piyambak', id: 'Suka memendam pemikiran sendiri' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Injih, Ndoro ${name} (${weton}) neptunipun 10, parasan Sumur Sinaba. Pinter sanget paring pitutur kangge kanca-kancane, nanging nek piyambake ingkang dipun-nuturi, kadang mbetahaken wekdal kangge nampa.`,
+          id: `Iya, Tuan/Nyonya ${name} (${weton}) neptunya 10, kategori Sumur Sinaba. Pandai sekali memberi nasihat untuk teman-temannya, namun kalau dirinya yang dinasihati, kadang butuh waktu untuk menerima.`
+        })
+      },
+      11: {
+        title: 'Aras Tuding',
+        elementJawa: 'Wibawa & Pangayom',
+        elementId: 'Berwibawa & Pelindung',
+        summaryJawa: 'Gadhah jiwa kepemimpinan alami, kendel mbela kaleresan, saha asring dipun-pitados nyepeng tanggung jawab ageng. Tiyangipun setya dhumateng kulawarga lan kanca raket.',
+        summaryId: 'Memiliki jiwa kepemimpinan alami, berani membela kebenaran, dan sering dipercaya memegang tanggung jawab besar. Orangnya setia kepada keluarga dan sahabat dekat.',
+        strengths: [
+          { jawa: 'Kendel saha gadhah wibawa alami', id: 'Berani dan memiliki wibawa alami' },
+          { jawa: 'Setya tuhu dhumateng kulawarga lan sahabat', id: 'Setia tulus kepada keluarga dan sahabat' },
+          { jawa: 'Pinter narik kawigatosan tiyang kathah', id: 'Pandai menarik perhatian banyak orang' }
+        ],
+        watchOut: [
+          { jawa: 'Kadang kala katingal dominan', id: 'Terkadang terlihat dominan' },
+          { jawa: 'Perlu sinau langkung sabar mirengaken liyan', id: 'Perlu belajar lebih sabar mendengarkan orang lain' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Wah, Ndoro ${name} (${weton}) neptunipun 11, Aras Tuding! Gadhah wibawa alami lan sering dados andalan tiyang kathah. Mung pesenipun Nyi Limbuk: sampun keseringan ngalahaken awak piyambak demi tiyang sanes, Ndoro.`,
+          id: `Wah, Tuan/Nyonya ${name} (${weton}) neptunya 11, Aras Tuding! Punya wibawa alami dan sering jadi andalan banyak orang. Cuma pesan Nyi Limbuk: jangan keseringan mengorbankan diri sendiri demi orang lain, Tuan/Nyonya.`
+        })
+      },
+      12: {
+        title: 'Lakuning Kembang',
+        elementJawa: 'Sekar Penyejuk Manah',
+        elementId: 'Bunga Penyejuk Hati',
+        summaryJawa: 'GrPYAK, semanak, saha damel tiyang sakiwa tengenipun rumaos nyaman. Tutur tembungipun alus lan kebak tepa slira, nanging menawi kuciwa saged mendel seribu basa.',
+        summaryId: 'Ramah, bersahabat, dan membuat orang di sekitarnya merasa nyaman. Tutur katanya halus dan penuh empati, namun bila kecewa bisa diam seribu bahasa.',
+        strengths: [
+          { jawa: 'Damel swasana adem lan nyenengaken', id: 'Membuat suasana sejuk dan menyenangkan' },
+          { jawa: 'Inggil rasa tepa slira saha empati', id: 'Tinggi rasa tenggang rasa dan empati' },
+          { jawa: 'Pinter njagi unggah-ungguh lan tata krama', id: 'Pandai menjaga sopan santun dan tata krama' }
+        ],
+        watchOut: [
+          { jawa: 'Keladuk sungkan nolak panyuwunan liyan', id: 'Terlalu sungkan menolak permintaan orang lain' },
+          { jawa: 'Menawi mangkel milih mendel tanpa swara', id: 'Bila kesal memilih diam tanpa suara' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Jebul Ndoro ${name} (${weton}) neptunipun 12, watak Lakuning Kembang! Gampang damel tiyang sanes betah lan nyaman—nanging nek sampun mangkel, menengipun saged damel sepi sak-kraton!`,
+          id: `Ternyata Tuan/Nyonya ${name} (${weton}) neptunya 12, watak Lakuning Kembang! Mudah membuat orang lain betah dan nyaman—tetapi kalau sudah kesal, diamnya bisa membuat sunyi seisi istana!`
+        })
+      },
+      13: {
+        title: 'Lakuning Lintang',
+        elementJawa: 'Lintang Dalu Anteng',
+        elementId: 'Bintang Malam Tenang',
+        summaryJawa: 'Gadhah karisma ingkang anteng, remen swasana tentrem, mandhiri, saha gadhah pesona piyambak tanpa kedah kathah wicanten. Intuisinipun landhep lan setya ing prinsip.',
+        summaryId: 'Memiliki karisma yang tenang, menyukai suasana damai, mandiri, dan punya pesona tersendiri tanpa perlu banyak bicara. Intuisinya tajam dan setia pada prinsip.',
+        strengths: [
+          { jawa: 'Mandhiri saha mboten remen drama', id: 'Mandiri dan tidak menyukai drama' },
+          { jawa: 'Gadhah intuisi ingkang landhep', id: 'Memiliki intuisi yang tajam' },
+          { jawa: 'Setya dhumateng prinsip gesang', id: 'Setia pada prinsip hidup' }
+        ],
+        watchOut: [
+          { jawa: 'Kadang kala radi tertutup manahipun', id: 'Terkadang agak tertutup hatinya' },
+          { jawa: 'Mbetahaken wekdal piyambakan (me-time) cekap', id: 'Membutuhkan waktu menyendiri yang cukup' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Ndoro ${name} (${weton}) gadhah neptu 13, Lakuning Lintang. Kados lintang ing wayah dalu, anteng, sumunar piyambak, lan mboten remen drama. Cocok sanget dados penenang ing tengah keramaian.`,
+          id: `Tuan/Nyonya ${name} (${weton}) punya neptu 13, Lakuning Lintang. Seperti bintang di malam hari, tenang, bersinar sendiri, dan tidak suka drama. Cocok sekali menjadi penenang di tengah keramaian.`
+        })
+      },
+      14: {
+        title: 'Lakuning Rembulan',
+        elementJawa: 'Candra Pepadhang Manah',
+        elementId: 'Rembulan Penerang Hati',
+        summaryJawa: 'Pangayom ingkang lembah manah, wicaksana, gampil dipun-tampi wonten pundi kemawon, saha pinter nglipur manah tiyang sanes kanthi alus lan kebak welas asih.',
+        summaryId: 'Pelindung yang rendah hati, bijaksana, mudah diterima di mana saja, dan pandai menenangkan hati orang lain dengan lembut serta penuh kasih.',
+        strengths: [
+          { jawa: 'Pangayom lan pamireng ingkang sae', id: 'Pelindung dan pendengar yang baik' },
+          { jawa: 'Gampil dipun-tampi ing maneka pasrawungan', id: 'Mudah diterima di berbagai lingkungan pergaulan' },
+          { jawa: 'Kreatif saha gadhah manah alus', id: 'Kreatif serta berhati lembut' }
+        ],
+        watchOut: [
+          { jawa: 'Kadang kala keladuk mikiraken pangraos liyan', id: 'Terkadang terlalu memikirkan perasaan orang lain' },
+          { jawa: 'Radi alon nalika mendhet keputusan enggal', id: 'Agak lambat saat mengambil keputusan cepat' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `MasyaAllah, Ndoro ${name} (${weton}) neptunipun 14, Lakuning Rembulan! Watakipun adem, ngemong, lan gampang dipun-tresnani. Ning sampun keseringan overthinking tengah dalu nggih, Ndoro!`,
+          id: `MasyaAllah, Tuan/Nyonya ${name} (${weton}) neptunya 14, Lakuning Rembulan! Wataknya sejuk, mengayomi, dan mudah disayangi. Tapi jangan keseringan berpikir berlebihan tengah malam ya, Tuan/Nyonya!`
+        })
+      },
+      15: {
+        title: 'Lakuning Srengenge',
+        elementJawa: 'Surya Wibawa Luhur',
+        elementId: 'Matahari Berwibawa Luhur',
+        summaryJawa: 'Gadhah jiwa pamimpin, jejeg pendirianipun, kebak tanggung jawab, saha saged dados sumber semangat tumrap tiyang sakiwa tengenipun kados srengenge ing wayah enjang.',
+        summaryId: 'Berjiwa pemimpin, teguh pendiriannya, penuh tanggung jawab, dan mampu menjadi sumber semangat bagi orang di sekitarnya layaknya matahari di pagi hari.',
+        strengths: [
+          { jawa: 'Tanggung jawabipun inggil sanget', id: 'Tanggung jawabnya sangat tinggi' },
+          { jawa: 'Tegas saha jejeg pendirianipun', id: 'Tegas dan kokoh pendiriannya' },
+          { jawa: 'Saged nggerakaken semangat tim', id: 'Mampu menggerakkan semangat tim' }
+        ],
+        watchOut: [
+          { jawa: 'Gengsinipun radi inggil', id: 'Gengsinya agak tinggi' },
+          { jawa: 'Kadang kala keladuk perfeksionis', id: 'Terkadang terlalu perfeksionis' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Kados srengenge ing wayah enjang, Ndoro ${name} (${weton}) kanthi neptu 15 gadhah watak Lakuning Srengenge! Berwibawa lan dados sumber semangat, kantun dipun-kurangi sakedhik gengsinipun menawi kangen.`,
+          id: `Seperti matahari di pagi hari, Tuan/Nyonya ${name} (${weton}) dengan neptu 15 berwatak Lakuning Srengenge! Berwibawa dan jadi sumber semangat, tinggal dikurangi sedikit gengsinya kalau sedang rindu.`
+        })
+      },
+      16: {
+        title: 'Lakuning Bumi',
+        elementJawa: 'Bantala Sabar & Lomah',
+        elementId: 'Bumi Penyabar & Dermawan',
+        summaryJawa: 'Sabar, jembar dhadhanipun, lomah (dermawan), saha kuwawi nampi sambatipun kathah tiyang kanthi ketenangan ingkang luar biasa kados bumi ingkang tansah paring panguripan.',
+        summaryId: 'Sabar, lapang dada, dermawan, dan sanggup menampung keluh kesah banyak orang dengan ketenangan luar biasa layaknya bumi yang selalu memberi kehidupan.',
+        strengths: [
+          { jawa: 'Sabar sanget saha gampil paring pangapura', id: 'Sangat sabar dan mudah memberi maaf' },
+          { jawa: 'Lomah lan entheng tangan tetulung', id: 'Dermawan dan ringan tangan menolong' },
+          { jawa: 'Anteng lan stabil pangraosipun', id: 'Tenang dan stabil emosinya' }
+        ],
+        watchOut: [
+          { jawa: 'Menawi sabaripun telas saged tegas sanget', id: 'Bila kesabarannya habis bisa sangat tegas' },
+          { jawa: 'Asring nyimpen beban manah piyambak', id: 'Sering memendam beban hati sendiri' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Ndoro ${name} (${weton}) neptunipun 16, Lakuning Bumi! Sabaripun jembar kados samudra, gampang ngapura lan seneng tetulung. Nanging eling, bumi nggih saged lindhu nek dipun-pancing terus!`,
+          id: `Tuan/Nyonya ${name} (${weton}) neptunya 16, Lakuning Bumi! Sabarnya luas seperti samudra, mudah memaafkan dan suka menolong. Namun ingat, bumi juga bisa gempa kalau dipancing terus!`
+        })
+      },
+      17: {
+        title: 'Aras Pepet',
+        elementJawa: 'Wukir Anteng & Wening',
+        elementId: 'Gunung Tenang & Hening',
+        summaryJawa: 'Anteng, pamikiripun diwasa, kebak petungan ingkang mateng, saha mboten gampil goyah dening wicantenan miring. Sanadyan katingal meneng, sejatosipun kebak kawicaksanan.',
+        summaryId: 'Tenang, pemikirannya dewasa, penuh perhitungan matang, dan tidak mudah goyah oleh omongan miring. Meski tampak pendiam, sesungguhnya penuh kebijaksanaan.',
+        strengths: [
+          { jawa: 'Diwasa saha kebak petungan mateng', id: 'Dewasa dan penuh perhitungan matang' },
+          { jawa: 'Kokoh ngadhepi maneka pacoban', id: 'Kokoh menghadapi berbagai ujian' },
+          { jawa: 'Saged dipun-pitados njagi wadi (rahasia)', id: 'Dapat dipercaya menjaga rahasia' }
+        ],
+        watchOut: [
+          { jawa: 'Katingal radi kaku ing wiwitan tepang', id: 'Terlihat agak kaku di awal perkenalan' },
+          { jawa: 'Radi angel ngewahi pakulinan lami', id: 'Agak sulit mengubah kebiasaan lama' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Wibawa tenan! Ndoro ${name} (${weton}) neptunipun 17, mlebet Aras Pepet. Anteng, kokoh, lan mboten gampang goyah dening omongan miring—mung kadang saking antengipun dikira nembe ngantuk.`,
+          id: `Berwibawa sekali! Tuan/Nyonya ${name} (${weton}) neptunya 17, masuk kategori Aras Pepet. Tenang, kokoh, dan tidak mudah goyah oleh omongan miring—cuma kadang saking tenangnya dikira sedang mengantuk.`
+        })
+      },
+      18: {
+        title: 'Lakuning Banyu',
+        elementJawa: 'Tirta Puncak Kematangan',
+        elementId: 'Air Puncak Kematangan',
+        summaryJawa: 'Gadhah neptu paling inggil—adem nanging gadhah daya ageng kados samudra, visioner, sregep makarya, saha gadhah potensi ageng nggayuh kamulyan.',
+        summaryId: 'Memiliki neptu tertinggi—sejuk namun memiliki kekuatan besar layaknya samudra, visioner, pekerja keras, dan berpotensi besar meraih kemuliaan.',
+        strengths: [
+          { jawa: 'Visioner saha daya juangipun inggil', id: 'Visioner dan daya juangnya tinggi' },
+          { jawa: 'Karisma kepemimpinanipun kiat sanget', id: 'Karisma kepemimpinannya sangat kuat' },
+          { jawa: 'Kuwawi nyanggi tanggung jawab ageng', id: 'Sanggup memikul tanggung jawab besar' }
+        ],
+        watchOut: [
+          { jawa: 'Saged dados keladuk dominan', id: 'Bisa menjadi terlalu dominan' },
+          { jawa: 'Perlu sinau mbagi tugas kalih tiyang sanes', id: 'Perlu belajar membagi tugas dengan orang lain' }
+        ],
+        butlerComment: (name, weton) => ({
+          jawa: `Sugeng, Ndoro ${name} (${weton})! Neptu 18 punika angka paling inggil, Lakuning Banyu. Energinipun ageng sanget nanging tetep adem—kantun dipun-imbangi kalih andhap asor lan ngaso ingkang cekap.`,
+          id: `Selamat, Tuan/Nyonya ${name} (${weton})! Neptu 18 adalah angka tertinggi, Lakuning Banyu. Energinya sangat besar namun tetap sejuk—tinggal diimbangi dengan kerendahan hati dan istirahat yang cukup.`
+        })
+      }
+    };
+
+    // Pembagian 8 Primbon Jodoh (Sisa 1..7, Sisa 0 = 8) — Full Javanese + Indonesian Subtitle
+    const PRIMBON_8_DATA = {
+      1: {
+        name: 'PEGAT',
+        badgeColor: 'bg-amber-900 text-amber-100 border-amber-400',
+        mood: 'calm',
+        taglineJawa: 'Pacoban Komunikasi & Ngempet Ego',
+        taglineId: 'Ujian Komunikasi & Menahan Ego',
+        contexts: {
+          pasangan: {
+            jawa: 'Wonten ing petungan klasik, Pegat nedahaken pacoban babagan beda prinsip, komunikasi, utawi prakawis bale wisma menawi kekalihipun sami-sami kaku manahipun.',
+            id: 'Dalam hitungan klasik, Pegat menandakan tantangan pada perbedaan prinsip, komunikasi, atau urusan rumah tangga bila keduanya sama-sama keras kepala.'
+          },
+          sahabat: {
+            jawa: 'Pasrawungan panjenengan kekalih gadhah dinamika gayeng nanging gampil beda pamanggih bab prakawis prinsipil. Mbetahaken pangertosan saha ngajeni wates.',
+            id: 'Pertemanan kalian punya dinamika seru tapi gampang beda pendapat soal hal-hal prinsipil. Membutuhkan pengertian dan saling menghargai batas.'
+          },
+          rekan: {
+            jawa: 'Wonten ing padamelan, panjenengan asring gadhah cara pandhang ingkang beda nalika nggarap proyek—sae kagem tukar gagasan angger mboten rebutan menang piyambak.',
+            id: 'Di dunia kerja, kalian sering punya cara pandang berbeda dalam mengeksekusi proyek—bagus untuk bertukar gagasan asal tidak terjebak debat ego.'
+          }
+        },
+        tips: [
+          {
+            jawa: 'Sarujuk aturan "ngaso rumiyin" 15 menit nalika duka nembe muncak sakderengipun nglajengaken rembugan.',
+            id: 'Sepakati aturan "cooling down" 15 menit saat emosi memuncak sebelum melanjutkan diskusi.'
+          },
+          {
+            jawa: 'Kulinoaken takon kanthi blaka suta tinimbang mbadhe-mbadhe isi pesen ingkang dereng cetha.',
+            id: 'Biasakan mengklarifikasi maksud secara langsung daripada menebak-nebak isi chat.'
+          },
+          {
+            jawa: 'Fokus pados jalan keluar sesarengan, sanes pados sinten ingkang paling leres.',
+            id: 'Fokus mencari solusi bersama, bukan mencari siapa yang paling benar.'
+          }
+        ],
+        butlerReaction: (n1, n2) => ({
+          jawa: `Eitss, sampun panik rumiyin, Ndoro! Petunganipun ${n1} & ${n2} dhawah PEGAT—punika sanes vonis, nanging pepeling supados sami-sami ngempet ego. Angger gelem ngalah lan ngobrol alus, insyaAllah tetep langgeng!`,
+          id: `Eits, jangan panik dulu, Tuan/Nyonya! Hitungan ${n1} & ${n2} jatuh pada PEGAT—ini bukan vonis, melainkan pengingat agar sama-sama menahan ego. Asal mau mengalah dan mengobrol halus, insyaAllah tetap langgeng!`
+        })
+      },
+      2: {
+        name: 'RATU',
+        badgeColor: 'bg-keraton-black text-keraton-gold border-keraton-gold',
+        mood: 'happy',
+        taglineJawa: 'Kajen, Adem Ayem & Berwibawa',
+        taglineId: 'Dihormati, Harmonis & Berwibawa',
+        contexts: {
+          pasangan: {
+            jawa: 'Salah satunggaling petungan paling sae! Pasangan punika dipun-gambaraken sami-sami ngajeni, rukun, saha dipun-ormati dening tiyang sakiwa tengenipun.',
+            id: 'Salah satu hitungan terbaik! Pasangan ini digambarkan saling menghargai, harmonis, dan disegani oleh lingkungan sekitar.'
+          },
+          sahabat: {
+            jawa: 'Kekancan ingkang kompak sanget, sami-sami njagi martabat satunggal lan satunggalipun, saha tansah katingal guyub ing pasrawungan.',
+            id: 'Duo sahabat yang sangat kompak, saling menjaga martabat satu sama lain, dan selalu terlihat rukun di pergaulan.'
+          },
+          rekan: {
+            jawa: 'Duet maut wonten ing papan nyambut damel! Sami-sami njangkepi peran kanthi profesional lan dipun-ajeni dening tim saha pimpinan.',
+            id: 'Duet maut di tempat kerja! Saling melengkapi peran secara profesional dan dihormati oleh tim maupun pimpinan.'
+          }
+        },
+        tips: [
+          {
+            jawa: 'Jagi terus pakulinan sami-sami muji saha ngajeni tumindak alit saben dinten.',
+            id: 'Pertahankan kebiasaan saling mengapresiasi hal-hal kecil setiap hari.'
+          },
+          {
+            jawa: 'Tansah andhap asor supados karukunan panjenengan dados tuladha sae tumrap liyan.',
+            id: 'Jaga kerendahan hati agar keharmonisan kalian menjadi teladan baik bagi orang sekitar.'
+          },
+          {
+            jawa: 'Tetep nyisihaken wekdal mirunggan sesarengan ing tengah kesibukan padamelan.',
+            id: 'Tetap luangkan waktu berkualitas berdua di tengah kesibukan.'
+          }
+        ],
+        butlerReaction: (n1, n2) => ({
+          jawa: `Alhamdulillah, Ndoro! Petunganipun ${n1} & ${n2} dhawah RATU—artosipun sesrawungan punika kajen, adem ayem, lan gampil nemu dalan rezeki bareng. Kantun dijagi komunikasinipun mawon, sampun ngantos rebutan remote TV!`,
+          id: `Alhamdulillah, Tuan/Nyonya! Hitungan ${n1} & ${n2} jatuh pada RATU—artinya hubungan ini terhormat, damai sejahtera, dan mudah menemukan jalan rezeki bersama. Tinggal dijaga komunikasinya saja, jangan sampai berebut remote TV!`
+        })
+      },
+      3: {
+        name: 'JODOH',
+        badgeColor: 'bg-emerald-950 text-emerald-200 border-emerald-400',
+        mood: 'happy',
+        taglineJawa: 'Sami-sami Njangkepi & Sreg ing Manah',
+        taglineId: 'Saling Melengkapi & Cocok di Hati',
+        contexts: {
+          pasangan: {
+            jawa: 'Cocok kaliyan namanipun, petungan punika nedahaken kecocokan alami: gampil sami-sami mangertosi kekirangan saha kaluwihan masing-masing.',
+            id: 'Sesuai namanya, hitungan ini menandakan kecocokan alami: mudah saling memahami kekurangan dan kelebihan masing-masing.'
+          },
+          sahabat: {
+            jawa: 'Frekuensinipun sampun nyambung sanget! Tanpa kathah kode kemawon panjenengan sampun paham maksud saha gegojegan satunggal lan satunggalipun.',
+            id: 'Frekuensinya sudah nyambung sekali! Tanpa banyak kode pun kalian sudah paham maksud dan selera humor satu sama lain.'
+          },
+          rekan: {
+            jawa: 'Alur nyambut damel sesarengan kraos mili alami—satunggal paring gagasan, satunggalipun nggarap kanthi rapi lan tuntas.',
+            id: 'Alur kerja sama terasa mengalir alami—satu memberi ide, satunya mengeksekusi dengan rapi dan tuntas.'
+          }
+        },
+        tips: [
+          {
+            jawa: 'Sampun kesupen tetep njagi komunikasi ingkang blaka sanadyan sampun rumaos cocok.',
+            id: 'Jangan terlena karena merasa sudah cocok; tetap jaga komunikasi terbuka.'
+          },
+          {
+            jawa: 'Syukuri saben kabegjan alit sesarengan supados semangat tansah terjagi.',
+            id: 'Rayakan pencapaian kecil bersama agar semangat terus terjaga.'
+          },
+          {
+            jawa: 'Sami-sami nyengkuyung gegayuhan jangka panjang masing-masing.',
+            id: 'Saling mendukung impian jangka panjang masing-masing.'
+          }
+        ],
+        butlerReaction: (n1, n2) => ({
+          jawa: `Wah, cocok tenan, Ndoro! Petunganipun ${n1} & ${n2} dhawah JODOH—frekuensinipun sampun nyambung, sreg ing manah, lan gampang ngerteni kekirangan masing-masing. Nyi Limbuk ndherek bingah!`,
+          id: `Wah, cocok sekali, Tuan/Nyonya! Hitungan ${n1} & ${n2} jatuh pada JODOH—frekuensinya sudah nyambung, pas di hati, dan mudah mengerti kekurangan masing-masing. Nyi Limbuk ikut berbahagia!`
+        })
+      },
+      4: {
+        name: 'TOPO',
+        badgeColor: 'bg-stone-800 text-amber-200 border-amber-400',
+        mood: 'calm',
+        taglineJawa: 'Tirakat ing Wiwitan, Manis ing Wekasan',
+        taglineId: 'Berjuang di Awal, Manis di Akhir',
+        contexts: {
+          pasangan: {
+            jawa: 'Ing wiwitan sesrawungan mbokbilih kraos kathah penyesuaian utawi pacoban kasabaran, nanging justru punika ingkang nguataken ikatan manah.',
+            id: 'Di fase awal hubungan mungkin terasa banyak penyesuaian atau ujian kesabaran, namun justru itulah yang menempa ikatan menjadi kuat.'
+          },
+          sahabat: {
+            jawa: 'Kekancan panjenengan dipun-uji lumantar proses dangu saha momen susah-seneng sesarengan, ngantos pungkasanipun raket luar biasa.',
+            id: 'Persahabatan kalian diuji lewat proses panjang dan momen susah-senang bersama, hingga akhirnya solid luar biasa.'
+          },
+          rekan: {
+            jawa: 'Wiwitan kolaborasi mbetahaken adaptasi irama nyambut damel, nanging menawi sampun klik, asilipun tangguh lan tahan banting.',
+            id: 'Awal kolaborasi butuh adaptasi ritme kerja, tetapi begitu klik, hasilnya tangguh dan tahan banting.'
+          }
+        },
+        tips: [
+          {
+            jawa: 'Nikmati proses adaptasi ing wiwitan tanpa mbanding-mbandingaken kalih tiyang sanes.',
+            id: 'Nikmati proses adaptasi di awal tanpa membandingkan dengan hubungan orang lain.'
+          },
+          {
+            jawa: 'Dadosaken saben alangan alit minangka gladhen kekompakan tim.',
+            id: 'Jadikan setiap rintangan kecil sebagai latihan kekompakan tim.'
+          },
+          {
+            jawa: 'Eling malih tujuan sesarengan nalika nembe sayah ngadhepi pacoban.',
+            id: 'Ingat kembali tujuan bersama saat sedang lelah menghadapi ujian.'
+          }
+        ],
+        butlerReaction: (n1, n2) => ({
+          jawa: `Ndoro ${n1} & ${n2}, petunganipun dhawah TOPO. Artosipun ing wiwitan pancen kedah tirakat lan sabar adaptasi—nanging nek sampun lulus ujian awal, akhiripun bakal manis kados wedang ronde!`,
+          id: `Tuan/Nyonya ${n1} & ${n2}, hitungannya jatuh pada TOPO. Artinya di awal memang harus prihatin dan sabar beradaptasi—namun kalau sudah lulus ujian awal, akhirnya bakal manis seperti wedang ronde!`
+        })
+      },
+      5: {
+        name: 'TINARI',
+        badgeColor: 'bg-keraton-black text-keraton-gold border-keraton-gold',
+        mood: 'happy',
+        taglineJawa: 'Kebak Kabegjan & Gampil Rezeki',
+        taglineId: 'Penuh Keberuntungan & Kelapangan',
+        contexts: {
+          pasangan: {
+            jawa: 'Pasangan punika dipun-gambaraken mirah rezeki, dipun-liputi kabagyan, saha asring pinanggih margi pepadhang ing wekdal ingkang wigati.',
+            id: 'Pasangan ini diramalkan murah rezeki, diliputi kebahagiaan, dan sering menemukan jalan keluar di saat-saat genting.'
+          },
+          sahabat: {
+            jawa: 'Menawi sampun kempal, hawanipun hoki lan kebak guyu! Panjenengan asring sami-sami mbikak lawang peluang enggal.',
+            id: 'Kalau sudah berkumpul, bawaannya hoki dan penuh tawa! Kalian sering saling membuka pintu peluang baru.'
+          },
+          rekan: {
+            jawa: 'Kombinasi ingkang mbekta kelancaran proyek—asring pinanggih solusi kreatif nalika ngadhepi tenggat wekdal.',
+            id: 'Kombinasi pembawa kelancaran proyek—sering menemukan solusi kreatif saat menghadapi tenggat waktu.'
+          }
+        },
+        tips: [
+          {
+            jawa: 'Kelola kabegjan lan rezeki sesarengan kanthi wicaksana saha remen tetulung.',
+            id: 'Kelola keberuntungan dan rezeki bersama dengan bijak serta rajin berbagi.'
+          },
+          {
+            jawa: 'Jagi energi positif saha raos syukur wonten ing padintenan.',
+            id: 'Pertahankan energi positif dan rasa syukur dalam keseharian.'
+          },
+          {
+            jawa: 'Sampun kesupen nyimpen lan ngrancang masa depan kanthi mateng.',
+            id: 'Jangan lupa menabung dan merencanakan masa depan dengan matang.'
+          }
+        ],
+        butlerReaction: (n1, n2) => ({
+          jawa: `Sugeng, Ndoro! Petunganipun ${n1} & ${n2} dhawah TINARI—tandanipun gampang nemu kabegjan, kelancaran rezeki, lan kebahagiaan. Sampun kesupen syukur lan nraktir Nyi Limbuk es dawet!`,
+          id: `Selamat, Tuan/Nyonya! Hitungan ${n1} & ${n2} jatuh pada TINARI—tandanya mudah menemukan keberuntungan, kelancaran rezeki, dan kebahagiaan. Jangan lupa bersyukur dan mentraktir Nyi Limbuk es dawet!`
+        })
+      },
+      6: {
+        name: 'PADU',
+        badgeColor: 'bg-amber-950 text-amber-200 border-amber-500',
+        mood: 'calm',
+        taglineJawa: 'Asring Debat Gayeng, Nanging Tetep Kangen',
+        taglineId: 'Sering Debat Seru, Tapi Tetap Rindu',
+        contexts: {
+          pasangan: {
+            jawa: 'Asring kedadosan padudon alit bab prakawis sepele amargi sami-sami ekspresif, nanging mboten ngantos pisah tebih lan enggal rukun malih.',
+            id: 'Sering terjadi perdebatan kecil soal hal-hal sepele karena sama-sama ekspresif, namun tidak sampai berpisah jauh dan cepat rukun kembali.'
+          },
+          sahabat: {
+            jawa: 'Tipe sahabat ingkang hobi debat kusir bab milih papan dhahar utawi film, nanging tetep paling dipun-padosi menawi nembe mbetahaken kanca.',
+            id: 'Tipe sahabat yang hobi berdebat seru soal tempat makan atau film, tapi tetap paling dicari kalau sedang butuh teman.'
+          },
+          rekan: {
+            jawa: 'Rembugan padamelan asring rame kebak argumen landhep—produktif sanget angger mboten dipun-bekta baper medal saking rapat.',
+            id: 'Diskusi kerja sering memanas penuh argumen tajam—sangat produktif asalkan tidak dibawa perasaan ke luar rapat.'
+          }
+        },
+        tips: [
+          {
+            jawa: 'Bedakaken pundi prakawis prinsip lan pundi prakawis sepele ingkang cekap dipun-gegujeng.',
+            id: 'Bedakan mana masalah prinsip dan mana hal sepele yang cukup ditertawakan.'
+          },
+          {
+            jawa: 'Ginakaken gegojegan alus kagem nyairaken swasana nalika wiwit sami-sami ngotot.',
+            id: 'Gunakan humor untuk mencairkan suasana saat mulai saling ngotot.'
+          },
+          {
+            jawa: 'Kulinoaken rukun malih ing dinten ingkang sami sakderengipun sare.',
+            id: 'Biasakan berbaikan di hari yang sama sebelum tidur.'
+          }
+        ],
+        butlerReaction: (n1, n2) => ({
+          jawa: `Hehe, sampun kaget, Ndoro! Petunganipun ${n1} & ${n2} dhawah PADU—tegesipun remen debat perkara sepele (kados milih menu dhahar), nanging aslinipun tetep kangen lan mboten saged adoh!`,
+          id: `Hehe, jangan kaget, Tuan/Nyonya! Hitungan ${n1} & ${n2} jatuh pada PADU—artinya suka berdebat perkara sepele (seperti memilih menu makan), namun aslinya tetap rindu dan tidak bisa berjauhan!`
+        })
+      },
+      7: {
+        name: 'SUJANAN',
+        badgeColor: 'bg-neutral-900 text-amber-200 border-amber-400',
+        mood: 'calm',
+        taglineJawa: 'Ngatos-atos Prasangka & Overthinking',
+        taglineId: 'Waspada Prasangka & Overthinking',
+        contexts: {
+          pasangan: {
+            jawa: 'Pacoban utaminipun dumunung wonten ing raos cemburu, prasangka, utawi salah tampi ingkang tuwuh menawi komunikasi kirang blaka.',
+            id: 'Tantangan utamanya terletak pada rasa cemburu, prasangka, atau salah paham yang muncul bila komunikasi kurang transparan.'
+          },
+          sahabat: {
+            jawa: 'Perlu njagi keterbukaan supados mboten tuwuh raos sungkan utawi salah sangka wonten ing wingking.',
+            id: 'Perlu menjaga keterbukaan agar tidak muncul rasa sungkan atau salah sangka di belakang layar.'
+          },
+          rekan: {
+            jawa: 'Cethanipun pembagian tugas saha transparansi progres wigati sanget supados mboten sami-sami curiga.',
+            id: 'Kejelasan pembagian tugas dan transparansi progres sangat krusial supaya tidak saling curiga.'
+          }
+        },
+        tips: [
+          {
+            jawa: 'Bangun keterbukaan lan pakulinan cariyos jujur tanpa dipun-tutup-tutupi.',
+            id: 'Bangun keterbukaan dan kebiasaan bercerita jujur tanpa ditutup-tutupi.'
+          },
+          {
+            jawa: 'Endhani nyimpulaken prakawis namung saking pangira-ira utawi potongan kabar.',
+            id: 'Hindari menyimpulkan sesuatu hanya dari asumsi atau potongan informasi.'
+          },
+          {
+            jawa: 'Paring raos aman lan kepastian lumantar tumindak nyata saben dinten.',
+            id: 'Berikan rasa aman dan kepastian lewat tindakan nyata.'
+          }
+        ],
+        butlerReaction: (n1, n2) => ({
+          jawa: `Ndoro ${n1} & ${n2}, petunganipun dhawah SUJANAN. Pesene Nyi Limbuk: sampun gampang suudzon utawi overthinking! Nek wonten ingkang ganjel ing manah, langsung dipun-rembug kanthi blaka lan alus.`,
+          id: `Tuan/Nyonya ${n1} & ${n2}, hitungannya jatuh pada SUJANAN. Pesan Nyi Limbuk: jangan mudah berprasangka buruk atau berpikir berlebihan! Kalau ada yang mengganjal di hati, langsung dibicarakan secara terbuka dan halus.`
+        })
+      },
+      8: {
+        name: 'PESTHI',
+        badgeColor: 'bg-keraton-black text-keraton-gold border-keraton-gold',
+        mood: 'happy',
+        taglineJawa: 'Tentrem, Rukun & Langgeng Ngantos Sepuh',
+        taglineId: 'Damai, Rukun & Langgeng Hingga Tua',
+        contexts: {
+          pasangan: {
+            jawa: 'Salah satunggaling petungan paling tentrem! Sesrawungan cenderung stabil, adem ayem, lan kuwawi ngliwati maneka fase gesang kanthi rukun.',
+            id: 'Salah satu hitungan paling tenteram! Hubungan cenderung stabil, damai, dan mampu melewati berbagai fase kehidupan dengan rukun.'
+          },
+          sahabat: {
+            jawa: 'Kekancan saklawase gesang ingkang anteng, tebih saking drama, lan tansah wonten ing wekdal dipun-betahaken.',
+            id: 'Persahabatan seumur hidup yang tenang, minim drama, dan selalu ada di saat dibutuhkan.'
+          },
+          rekan: {
+            jawa: 'Kemitraan jangka panjang ingkang stabil, saged dipun-andelaken, saha kebak raos sami-sami pitados.',
+            id: 'Kemitraan jangka panjang yang stabil, dapat diandalkan, dan penuh rasa saling percaya.'
+          }
+        },
+        tips: [
+          {
+            jawa: 'Jagi terus katentreman lan raos pitados ingkang sampun kabangun.',
+            id: 'Jaga terus ketenangan dan rasa saling percaya yang sudah terbangun.'
+          },
+          {
+            jawa: 'Sepisan-pisan damel kejutan utawi kegiatan enggal supados swasana tetep seger.',
+            id: 'Sesekali buat kejutan atau aktivitas baru agar hubungan tetap segar.'
+          },
+          {
+            jawa: 'Tansah rawat komunikasi ingkang anget ngantos yuswa sepuh.',
+            id: 'Terus rawat komunikasi hangat hingga masa tua.'
+          }
+        ],
+        butlerReaction: (n1, n2) => ({
+          jawa: `Tentrem ayem, Ndoro! Petunganipun ${n1} & ${n2} dhawah PESTHI—artosipun sesrawungan punika dipun-pasthekaken damai, rukun, lan adem ngantos sepuh. Nyi Limbuk ndherek ndongaaken ingkang sae!`,
+          id: `Tenteram damai, Tuan/Nyonya! Hitungan ${n1} & ${n2} jatuh pada PESTHI—artinya hubungan ini dipastikan damai, rukun, dan sejuk hingga tua. Nyi Limbuk ikut mendoakan yang terbaik!`
+        })
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 3. STATE MANAGEMENT & UI INTERACTIONS
+     * =========================================================================
+     */
+    let currentSharePayload = null;
+    const HISTORY_STORAGE_KEY = 'guyon_weton_history_v1';
+
+    function initApp() {
+      // Display today's Javanese date in header
+      const nowJakarta = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+      const yyyy = nowJakarta.getFullYear();
+      const mm = String(nowJakarta.getMonth() + 1).padStart(2, '0');
+      const dd = String(nowJakarta.getDate()).padStart(2, '0');
+      const todayWeton = calculateWeton(`${yyyy}-${mm}-${dd}`);
+      document.getElementById('todayJavaneseDate').textContent =
+        `${todayWeton.wetonName} (Neptu ${todayWeton.totalNeptu})`;
+
+      renderHistory();
+    }
+
+    function updateButlerSpeech(quoteObj, mood = 'normal') {
+      const speechEl = document.getElementById('butlerSpeechText');
+      const eyesNormal = document.getElementById('limbukEyesNormal');
+      const eyesHappy = document.getElementById('limbukEyesHappy');
+      const moodBadge = document.getElementById('limbukMoodBadge');
+
+      speechEl.innerHTML = `
+        <p class="text-sm sm:text-[15px] leading-relaxed text-keraton-card font-medium">
+          “${quoteObj.jawa}”
+        </p>
+        <p class="text-xs sm:text-[13px] leading-relaxed text-keraton-goldLight/65 italic mt-2 pt-2 border-t border-keraton-gold/20">
+          “${quoteObj.id}”
+        </p>
+      `;
+
+      if (mood === 'happy') {
+        eyesNormal.classList.add('hidden');
+        eyesHappy.classList.remove('hidden');
+        moodBadge.textContent = 'Nyi Limbuk • Bingah Sanget ✨';
+      } else if (mood === 'calm') {
+        eyesNormal.classList.remove('hidden');
+        eyesHappy.classList.add('hidden');
+        moodBadge.textContent = 'Nyi Limbuk • Ngemong & Sabar 🍵';
+      } else {
+        eyesNormal.classList.remove('hidden');
+        eyesHappy.classList.add('hidden');
+        moodBadge.textContent = 'Nyi Limbuk • Siap Ngabdi';
+      }
+    }
+
+    function switchTab(tab) {
+      const tabPersonalBtn = document.getElementById('tabPersonalBtn');
+      const tabMatchBtn = document.getElementById('tabMatchBtn');
+      const panelPersonal = document.getElementById('panelPersonal');
+      const panelMatch = document.getElementById('panelMatch');
+
+      if (tab === 'personal') {
+        tabPersonalBtn.className = 'py-3 px-3 sm:px-5 rounded-xl font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-keraton-gold text-keraton-black shadow';
+        tabMatchBtn.className = 'py-3 px-3 sm:px-5 rounded-xl font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 text-keraton-goldLight hover:bg-keraton-charcoal';
+        panelPersonal.classList.remove('hidden');
+        panelMatch.classList.add('hidden');
+      } else {
+        tabMatchBtn.className = 'py-3 px-3 sm:px-5 rounded-xl font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-keraton-gold text-keraton-black shadow';
+        tabPersonalBtn.className = 'py-3 px-3 sm:px-5 rounded-xl font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 text-keraton-goldLight hover:bg-keraton-charcoal';
+        panelMatch.classList.remove('hidden');
+        panelPersonal.classList.add('hidden');
+      }
+    }
+
+    function fillDemoPersonal() {
+      const demos = [
+        { name: 'Raden Mas Bagas', dob: '1997-08-17' },
+        { name: 'Diajeng Sekar', dob: '1999-04-21' },
+        { name: 'Mas Dimas', dob: '1995-11-10' }
+      ];
+      const pick = demos[Math.floor(Math.random() * demos.length)];
+      document.getElementById('personalName').value = pick.name;
+      document.getElementById('personalDob').value = pick.dob;
+      runPersonalCalculation(pick.name, pick.dob, true);
+    }
+
+    function fillDemoMatch() {
+      const demos = [
+        { n1: 'Mas Arjuna', d1: '1996-05-12', n2: 'Mbak Laras', d2: '1998-09-24', rel: 'pasangan' },
+        { n1: 'Bima', d1: '1998-02-14', n2: 'Sinta', d2: '1999-10-03', rel: 'pasangan' },
+        { n1: 'Raka', d1: '1997-03-19', n2: 'Dito', d2: '1997-12-08', rel: 'sahabat' }
+      ];
+      const pick = demos[Math.floor(Math.random() * demos.length)];
+      document.getElementById('p1Name').value = pick.n1;
+      document.getElementById('p1Dob').value = pick.d1;
+      document.getElementById('p2Name').value = pick.n2;
+      document.getElementById('p2Dob').value = pick.d2;
+      document.querySelector(`input[name="relationType"][value="${pick.rel}"]`).checked = true;
+      runMatchCalculation(pick.n1, pick.d1, pick.n2, pick.d2, pick.rel, true);
+    }
+
+    function handlePersonalSubmit(e) {
+      e.preventDefault();
+      const rawName = document.getElementById('personalName').value.trim();
+      const dob = document.getElementById('personalDob').value;
+      if (!dob) return;
+      const name = rawName || 'Ndoro';
+      runPersonalCalculation(name, dob, true);
+    }
+
+    function runPersonalCalculation(name, dob, saveToHist = true) {
+      const weton = calculateWeton(dob);
+      const parasan = PARASAN_DATA[weton.totalNeptu] || PARASAN_DATA[12];
+      const butlerQuote = parasan.butlerComment(name, weton.wetonName);
+
+      updateButlerSpeech(butlerQuote, 'happy');
+
+      const selapanJawa = weton.daysUntilSelapanan === 0
+        ? `Sugeng Selapanan dinten punika, Ndoro ${name}! 🎉`
+        : `${weton.daysUntilSelapanan} dinten malih (${weton.nextSelapananFormatted})`;
+      const selapanId = weton.daysUntilSelapanan === 0
+        ? `Selamat hari kelahiran (siklus 35 hari) hari ini, Tuan/Nyonya ${name}!`
+        : `${weton.daysUntilSelapanan} hari lagi (${weton.nextSelapananFormatted})`;
+
+      currentSharePayload = {
+        type: 'personal',
+        name,
+        wetonName: weton.wetonName,
+        neptuText: `Neptu ${weton.totalNeptu} (${weton.dinten} ${weton.dintenNeptu} + ${weton.pasaran} ${weton.pasaranNeptu})`,
+        badgeTitle: parasan.title,
+        subtitle: `${parasan.elementJawa} (${parasan.elementId})`,
+        quoteJawa: butlerQuote.jawa,
+        quoteId: butlerQuote.id
+      };
+
+      const container = document.getElementById('personalResultContainer');
+      container.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="bg-keraton-card rounded-2xl border-2 border-keraton-gold overflow-hidden gold-border-glow">
+          <!-- Royal Black Header -->
+          <div class="bg-keraton-black text-keraton-card p-5 sm:p-6 border-b border-keraton-gold/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs uppercase tracking-widest text-keraton-gold font-semibold">Serat Weton Pribadi</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-keraton-gold/20 text-keraton-gold border border-keraton-gold/40 font-semibold">
+                ${weton.formattedDate}
+              </span>
+            </div>
+            <h3 class="font-royal text-2xl sm:text-3xl font-bold text-white">${escapeHtml(name)}</h3>
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+              <div class="bg-keraton-gold text-keraton-black font-cinzel font-extrabold text-lg sm:text-xl px-4 py-1.5 rounded-xl shadow">
+                ${weton.wetonName}
+              </div>
+              <div class="bg-keraton-charcoal border border-keraton-gold/40 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm text-keraton-goldLight">
+                Gunggung Neptu: <strong class="text-keraton-gold text-base">${weton.totalNeptu}</strong>
+                <span class="opacity-80">(${weton.dinten} ${weton.dintenNeptu} + ${weton.pasaran} ${weton.pasaranNeptu})</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body Content -->
+          <div class="p-5 sm:p-6 space-y-5">
+            <!-- Parasan Highlight (Full Javanese + Dimmed Indonesian Translation) -->
+            <div class="bg-keraton-cream rounded-xl p-4 sm:p-5 border border-keraton-gold/40">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-keraton-goldDark block">Parasan / Watak Dasar</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-keraton-black text-keraton-gold inline-block">
+                    ${parasan.elementJawa}
+                  </span>
+                  <span class="block text-[11px] text-keraton-muted/75 italic mt-0.5">${parasan.elementId}</span>
+                </div>
+              </div>
+              <h4 class="font-royal text-xl font-bold text-keraton-black mb-2">${parasan.title}</h4>
+              <p class="text-sm sm:text-[15px] text-keraton-ink font-medium leading-relaxed">${parasan.summaryJawa}</p>
+              <p class="text-xs sm:text-[13px] text-[#6B6257]/65 italic leading-relaxed mt-2 pt-2 border-t border-keraton-gold/25">
+                ${parasan.summaryId}
+              </p>
+            </div>
+
+            <!-- Strengths & Watch Out (Bilingual) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-white rounded-xl p-4 border border-keraton-gold/30">
+                <h5 class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-0.5 flex items-center gap-1.5">
+                  <span>✦</span> Kaluwihan Watak
+                </h5>
+                <p class="text-[11px] text-emerald-800/60 italic mb-3">Keunggulan Watak</p>
+                <ul class="space-y-2.5">
+                  ${parasan.strengths.map(s => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-keraton-goldDark font-bold mt-0.5">•</span>
+                      <div>
+                        <p class="text-xs sm:text-sm font-medium text-keraton-ink leading-snug">${s.jawa}</p>
+                        <p class="text-[11px] sm:text-xs text-[#6B6257]/65 italic leading-snug mt-0.5">${s.id}</p>
+                      </div>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <div class="bg-white rounded-xl p-4 border border-keraton-gold/30">
+                <h5 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-0.5 flex items-center gap-1.5">
+                  <span>❖</span> Ingkang Perlu Dipun-Jagi
+                </h5>
+                <p class="text-[11px] text-amber-800/60 italic mb-3">Sisi yang Perlu Dijaga</p>
+                <ul class="space-y-2.5">
+                  ${parasan.watchOut.map(w => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-keraton-goldDark font-bold mt-0.5">•</span>
+                      <div>
+                        <p class="text-xs sm:text-sm font-medium text-keraton-ink leading-snug">${w.jawa}</p>
+                        <p class="text-[11px] sm:text-xs text-[#6B6257]/65 italic leading-snug mt-0.5">${w.id}</p>
+                      </div>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Selapanan Countdown (Bilingual) -->
+            <div class="flex items-start gap-3 bg-keraton-black/5 rounded-xl px-4 py-3.5 border border-keraton-gold/30">
+              <span class="text-xl mt-0.5">🗓️</span>
+              <div>
+                <p class="text-xs font-bold text-keraton-ink">Selapanan Ingkang Badhe Dhateng (Siklus 35 Dinten)</p>
+                <p class="text-xs sm:text-sm text-keraton-goldDark font-semibold mt-0.5">${selapanJawa}</p>
+                <p class="text-[11px] sm:text-xs text-[#6B6257]/65 italic mt-0.5">${selapanId}</p>
+              </div>
+            </div>
+
+            <!-- Share to IG Story CTA -->
+            <div class="pt-1">
+              <button type="button" onclick="openIgModal()"
+                class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2.5 active:scale-[0.99]">
+                <span>📸</span>
+                <span>Bagikan ke IG Story</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (saveToHist) {
+        saveHistoryItem({
+          id: Date.now(),
+          type: 'personal',
+          label: `${name} (${weton.wetonName})`,
+          sublabel: `${parasan.title} • Neptu ${weton.totalNeptu}`,
+          payload: { name, dob }
+        });
+      }
+
+      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function handleMatchSubmit(e) {
+      e.preventDefault();
+      const n1 = document.getElementById('p1Name').value.trim() || 'Ndoro';
+      const d1 = document.getElementById('p1Dob').value;
+      const n2 = document.getElementById('p2Name').value.trim() || 'Si Dia';
+      const d2 = document.getElementById('p2Dob').value;
+      const rel = document.querySelector('input[name="relationType"]:checked').value;
+
+      if (!d1 || !d2) return;
+      runMatchCalculation(n1, d1, n2, d2, rel, true);
+    }
+
+    function runMatchCalculation(n1, d1, n2, d2, rel, saveToHist = true) {
+      const w1 = calculateWeton(d1);
+      const w2 = calculateWeton(d2);
+      const combinedNeptu = w1.totalNeptu + w2.totalNeptu;
+      const remainder = combinedNeptu % 8 === 0 ? 8 : combinedNeptu % 8;
+      const resultData = PRIMBON_8_DATA[remainder];
+      const butlerQuote = resultData.butlerReaction(n1, n2);
+
+      const relLabels = {
+        pasangan: { jawa: 'Pasangan / Kekasih', id: 'Pasangan / Gebetan' },
+        sahabat: { jawa: 'Konco Kenthel', id: 'Sahabat Dekat' },
+        rekan: { jawa: 'Rekan Makarya', id: 'Rekan Kerja / Tim' }
+      };
+
+      updateButlerSpeech(butlerQuote, resultData.mood);
+
+      currentSharePayload = {
+        type: 'match',
+        name: `${n1} & ${n2}`,
+        wetonName: `${w1.wetonName} + ${w2.wetonName}`,
+        neptuText: `Gunggung Neptu ${combinedNeptu} (${w1.totalNeptu} + ${w2.totalNeptu}) • Turah ${remainder}`,
+        badgeTitle: `ASIL: ${resultData.name}`,
+        subtitle: `${relLabels[rel].jawa} • ${resultData.taglineJawa}`,
+        quoteJawa: butlerQuote.jawa,
+        quoteId: butlerQuote.id
+      };
+
+      const container = document.getElementById('matchResultContainer');
+      container.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="bg-keraton-card rounded-2xl border-2 border-keraton-gold overflow-hidden gold-border-glow">
+          <!-- Header -->
+          <div class="bg-keraton-black text-keraton-card p-5 sm:p-6 border-b border-keraton-gold/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs uppercase tracking-widest text-keraton-gold font-semibold">Serat Kecocokan Primbon</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-keraton-charcoal text-keraton-goldLight border border-keraton-gold/40 font-semibold">
+                ${relLabels[rel].jawa} <span class="opacity-65 font-normal">(${relLabels[rel].id})</span>
+              </span>
+            </div>
+
+            <!-- Side-by-side Weton Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div class="bg-keraton-charcoal/90 border border-keraton-gold/35 rounded-xl p-3">
+                <p class="text-xs text-keraton-goldLight/75 truncate">${escapeHtml(n1)}</p>
+                <p class="font-royal font-bold text-lg text-white">${w1.wetonName}</p>
+                <p class="text-xs text-keraton-gold">Neptu ${w1.totalNeptu} (${w1.dintenNeptu} + ${w1.pasaranNeptu})</p>
+              </div>
+              <div class="bg-keraton-charcoal/90 border border-keraton-gold/35 rounded-xl p-3">
+                <p class="text-xs text-keraton-goldLight/75 truncate">${escapeHtml(n2)}</p>
+                <p class="font-royal font-bold text-lg text-white">${w2.wetonName}</p>
+                <p class="text-xs text-keraton-gold">Neptu ${w2.totalNeptu} (${w2.dintenNeptu} + ${w2.pasaranNeptu})</p>
+              </div>
+            </div>
+
+            <!-- Result Banner -->
+            <div class="bg-keraton-gold/15 border border-keraton-gold rounded-xl p-4 text-center">
+              <p class="text-xs uppercase tracking-wider text-keraton-goldLight mb-1.5">
+                Gunggung Neptu: <strong>${combinedNeptu}</strong> &divide; 8 (Turah ${remainder})
+              </p>
+              <div class="inline-block px-5 py-1.5 rounded-xl font-cinzel text-2xl sm:text-3xl font-extrabold tracking-wider border ${resultData.badgeColor} shadow-md">
+                ${resultData.name}
+              </div>
+              <p class="text-sm sm:text-base font-bold text-keraton-gold mt-2">${resultData.taglineJawa}</p>
+              <p class="text-xs text-keraton-goldLight/65 italic mt-0.5">${resultData.taglineId}</p>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="p-5 sm:p-6 space-y-5">
+            <!-- Relation Context Meaning (Bilingual) -->
+            <div class="bg-keraton-cream rounded-xl p-4 sm:p-5 border border-keraton-gold/40">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-keraton-goldDark">
+                Makna Kangge ${relLabels[rel].jawa}
+              </h4>
+              <p class="text-[11px] text-keraton-muted/65 italic mb-2">${relLabels[rel].id}</p>
+              <p class="text-sm sm:text-[15px] text-keraton-ink font-medium leading-relaxed">${resultData.contexts[rel].jawa}</p>
+              <p class="text-xs sm:text-[13px] text-[#6B6257]/65 italic leading-relaxed mt-2 pt-2 border-t border-keraton-gold/25">
+                ${resultData.contexts[rel].id}
+              </p>
+            </div>
+
+            <!-- 3 Harmony Tips (Bilingual) -->
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-keraton-gold/35">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-keraton-black flex items-center gap-1.5">
+                <span>🪷</span> 3 Pitutur Harmoni Nyi Limbuk
+              </h4>
+              <p class="text-[11px] text-keraton-muted/65 italic mb-3">3 Nasihat Keharmonisan Nyi Limbuk</p>
+              <ul class="space-y-3">
+                ${resultData.tips.map((tip, idx) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-keraton-black text-keraton-gold text-[11px] font-bold inline-flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <div>
+                      <p class="text-xs sm:text-sm font-medium text-keraton-ink leading-relaxed">${tip.jawa}</p>
+                      <p class="text-[11px] sm:text-xs text-[#6B6257]/65 italic leading-relaxed mt-0.5">${tip.id}</p>
+                    </div>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            ${rel === 'pasangan' ? renderWeddingPlannerSection(combinedNeptu, n1, n2) : ''}
+
+            <!-- Share to IG Story CTA -->
+            <div class="pt-1">
+              <button type="button" onclick="openIgModal()"
+                class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2.5 active:scale-[0.99]">
+                <span>📸</span>
+                <span>Bagikan ke IG Story</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (rel === 'pasangan') {
+        updateWeddingDatesDisplay(combinedNeptu);
+      }
+
+      if (saveToHist) {
+        saveHistoryItem({
+          id: Date.now(),
+          type: 'match',
+          label: `${n1} & ${n2} → ${resultData.name}`,
+          sublabel: `${w1.wetonName} + ${w2.wetonName} (Neptu ${combinedNeptu})`,
+          payload: { n1, d1, n2, d2, rel }
+        });
+      }
+
+      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderWeddingPlannerSection(combinedCoupleNeptu, n1, n2) {
+      const nowJakarta = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+      const defaultYear = nowJakarta.getFullYear();
+      const defaultMonth = nowJakarta.getMonth();
+
+      const yearOptions = [defaultYear, defaultYear + 1, defaultYear + 2]
+        .map(y => `<option value="${y}">${y}</option>`)
+        .join('');
+
+      const monthOptions = BULAN_ID
+        .map((m, idx) => `<option value="${idx}" ${idx === defaultMonth ? 'selected' : ''}>${m}</option>`)
+        .join('');
+
+      return `
+        <div class="bg-keraton-black text-keraton-card rounded-2xl p-4 sm:p-5 border border-keraton-gold/50 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-keraton-gold/25 pb-3">
+            <div>
+              <h4 class="font-royal text-lg sm:text-xl font-bold text-keraton-gold flex items-center gap-2">
+                <span>💍</span> Pados Dinten Sae Pawiwahan
+              </h4>
+              <p class="text-xs text-keraton-goldLight/65 italic">
+                Rekomendasi tanggal baik pernikahan berdasarkan gunggung neptu ${escapeHtml(n1)} & ${escapeHtml(n2)} (${combinedCoupleNeptu})
+              </p>
+            </div>
+          </div>
+
+          <!-- Month & Year Picker -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="weddingMonthSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-keraton-goldLight/80 mb-1">
+                Wulan (Bulan)
+              </label>
+              <select id="weddingMonthSelect" onchange="updateWeddingDatesDisplay(${combinedCoupleNeptu})"
+                class="w-full px-3 py-2.5 rounded-xl bg-keraton-charcoal border border-keraton-gold/45 text-keraton-card text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-keraton-gold">
+                ${monthOptions}
+              </select>
+            </div>
+            <div>
+              <label for="weddingYearSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-keraton-goldLight/80 mb-1">
+                Taun (Tahun)
+              </label>
+              <select id="weddingYearSelect" onchange="updateWeddingDatesDisplay(${combinedCoupleNeptu})"
+                class="w-full px-3 py-2.5 rounded-xl bg-keraton-charcoal border border-keraton-gold/45 text-keraton-card text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-keraton-gold">
+                ${yearOptions}
+              </select>
+            </div>
+          </div>
+
+          <!-- Results List -->
+          <div id="weddingDatesList" class="space-y-2.5"></div>
+        </div>
+      `;
+    }
+
+    function updateWeddingDatesDisplay(combinedCoupleNeptu) {
+      const monthEl = document.getElementById('weddingMonthSelect');
+      const yearEl = document.getElementById('weddingYearSelect');
+      const listEl = document.getElementById('weddingDatesList');
+      if (!monthEl || !yearEl || !listEl) return;
+
+      const monthIdx = parseInt(monthEl.value, 10);
+      const yearVal = parseInt(yearEl.value, 10);
+      const dates = findAuspiciousWeddingDates(combinedCoupleNeptu, yearVal, monthIdx);
+
+      if (!dates.length) {
+        listEl.innerHTML = `
+          <div class="bg-keraton-charcoal/80 border border-keraton-gold/30 rounded-xl p-3.5 text-center">
+            <p class="text-xs sm:text-sm text-keraton-card font-medium">
+              Wonten ing wulan punika sampun mboten wonten tanggal sae ingkang kasisa, Ndoro.
+            </p>
+            <p class="text-[11px] text-keraton-goldLight/60 italic mt-1">
+              Pada bulan ini sudah tidak ada tanggal baik yang tersisa. Silakan pilih bulan berikutnya.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const topDates = dates.slice(0, 6);
+      listEl.innerHTML = `
+        <p class="text-[11px] text-keraton-goldLight/80">
+          Pinanggih <strong class="text-keraton-gold">${dates.length} dinten sae</strong> (dipun-utamiaken akhir pekan, petungan <em>Sri / Lungguh / Gedhong</em>):
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${topDates.map(d => `
+            <div class="bg-keraton-charcoal/90 border border-keraton-gold/35 rounded-xl p-3 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-bold text-xs sm:text-sm text-white">${d.formattedDate}</p>
+                  <p class="text-xs font-semibold text-keraton-gold">${d.wetonName} <span class="font-normal text-keraton-goldLight/75">(Neptu ${d.totalNeptu})</span></p>
+                </div>
+                <span class="text-[10px] font-cinzel font-bold px-2 py-0.5 rounded-md border ${d.category.badge} shrink-0">
+                  ${d.category.name}
+                </span>
+              </div>
+              ${d.isWeekend ? `<span class="inline-block text-[10px] bg-keraton-gold/20 text-keraton-gold px-2 py-0.5 rounded font-semibold">✨ Akhir Pekan</span>` : ''}
+              <p class="text-[11px] text-keraton-card/90 leading-snug">${d.category.descJawa}</p>
+              <p class="text-[10px] text-keraton-goldLight/60 italic leading-snug">${d.category.descId}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 4. LOCAL STORAGE HISTORY (CATHETAN TERAKHIR)
+     * =========================================================================
+     */
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistoryItem(item) {
+      const list = getHistory();
+      list.unshift(item);
+      const trimmed = list.slice(0, 5);
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(trimmed));
+      } catch (e) {
+        console.warn('Storage full', e);
+      }
+      renderHistory();
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(HISTORY_STORAGE_KEY);
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      const listEl = document.getElementById('historyList');
+      const clearBtn = document.getElementById('clearHistoryBtn');
+
+      if (!list.length) {
+        clearBtn.classList.add('hidden');
+        listEl.innerHTML = `<p class="text-xs sm:text-sm text-keraton-muted">Dereng wonten cathetan, Ndoro. Monggo cobi etung weton rumiyin!</p>`;
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      listEl.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${list.map((item, idx) => `
+            <button type="button" onclick="loadHistoryItem(${idx})"
+              class="text-left p-3 rounded-xl bg-white hover:bg-keraton-cream border border-keraton-gold/35 transition flex items-center justify-between gap-2 group">
+              <div class="min-w-0">
+                <p class="font-bold text-xs sm:text-sm text-keraton-black truncate group-hover:text-keraton-goldDark">
+                  ${item.type === 'personal' ? '👤' : '💞'} ${escapeHtml(item.label)}
+                </p>
+                <p class="text-[11px] text-keraton-muted truncate">${escapeHtml(item.sublabel)}</p>
+              </div>
+              <span class="text-xs font-semibold text-keraton-goldDark shrink-0">Buka →</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function loadHistoryItem(index) {
+      const list = getHistory();
+      const item = list[index];
+      if (!item) return;
+
+      if (item.type === 'personal') {
+        switchTab('personal');
+        document.getElementById('personalName').value = item.payload.name;
+        document.getElementById('personalDob').value = item.payload.dob;
+        runPersonalCalculation(item.payload.name, item.payload.dob, false);
+      } else {
+        switchTab('match');
+        document.getElementById('p1Name').value = item.payload.n1;
+        document.getElementById('p1Dob').value = item.payload.d1;
+        document.getElementById('p2Name').value = item.payload.n2;
+        document.getElementById('p2Dob').value = item.payload.d2;
+        const radio = document.querySelector(`input[name="relationType"][value="${item.payload.rel}"]`);
+        if (radio) radio.checked = true;
+        runMatchCalculation(item.payload.n1, item.payload.d1, item.payload.n2, item.payload.d2, item.payload.rel, false);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. HTML5 CANVAS 9:16 INSTAGRAM STORY GENERATOR & SHARE
+     * =========================================================================
+     */
+    function openIgModal() {
+      if (!currentSharePayload) return;
+      const modal = document.getElementById('igModal');
+      const feedback = document.getElementById('igModalFeedback');
+      feedback.classList.add('hidden');
+      modal.classList.remove('hidden');
+      renderIgStoryCanvas(currentSharePayload);
+    }
+
+    function closeIgModal() {
+      document.getElementById('igModal').classList.add('hidden');
+    }
+
+    function renderIgStoryCanvas(data) {
+      const canvas = document.getElementById('igStoryCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080;
+      const H = 1920;
+
+      // 1. Background Deep Royal Black Gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#12110F');
+      bgGrad.addColorStop(0.5, '#1C1A16');
+      bgGrad.addColorStop(1, '#0F0E0C');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Kawung Circles in Background
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.08)';
+      ctx.lineWidth = 3;
+      for (let gx = 0; gx <= W; gx += 180) {
+        for (let gy = 0; gy <= H; gy += 180) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 65, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // 2. Double Gold Royal Border
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 6;
+      roundRect(ctx, 48, 48, W - 96, H - 96, 42);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 68, 68, W - 136, H - 136, 32);
+      ctx.stroke();
+
+      // 3. Header Title
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#D4AF37';
+      ctx.font = 'bold 54px Georgia, serif';
+      ctx.fillText('GUYON WETON', W / 2, 165);
+
+      ctx.fillStyle = '#F3E1A9';
+      ctx.font = '600 26px sans-serif';
+      ctx.fillText('PRIMBON DIGITAL • ABDI DALEM NYI LIMBUK', W / 2, 212);
+
+      // Divider Line
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(220, 245);
+      ctx.lineTo(W - 220, 245);
+      ctx.stroke();
+
+      // 4. Draw Chibi Nyi Limbuk Vector Illustration on Canvas
+      drawLimbukOnCanvas(ctx, W / 2, 430, 1.38);
+
+      // 5. Parchment Result Card
+      const cardX = 100;
+      const cardY = 670;
+      const cardW = W - 200;
+      const cardH = 1030;
+
+      ctx.fillStyle = '#FAF6EE';
+      roundRect(ctx, cardX, cardY, cardW, cardH, 36);
+      ctx.fill();
+
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 5;
+      roundRect(ctx, cardX, cardY, cardW, cardH, 36);
+      ctx.stroke();
+
+      // Card Label
+      ctx.fillStyle = '#A67C1E';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(
+        data.type === 'personal' ? 'SERAT WETON PRIBADI' : 'SERAT KECOCOKAN PRIMBON',
+        W / 2,
+        cardY + 75
+      );
+
+      // User Name(s)
+      ctx.fillStyle = '#141414';
+      ctx.font = 'bold 46px Georgia, serif';
+      wrapText(ctx, data.name, W / 2, cardY + 145, cardW - 90, 54);
+
+      // Main Weton Pill
+      ctx.fillStyle = '#141414';
+      roundRect(ctx, cardX + 60, cardY + 215, cardW - 120, 96, 22);
+      ctx.fill();
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 3;
+      roundRect(ctx, cardX + 60, cardY + 215, cardW - 120, 96, 22);
+      ctx.stroke();
+
+      ctx.fillStyle = '#D4AF37';
+      ctx.font = data.wetonName.length > 22 ? 'bold 34px Georgia, serif' : 'bold 44px Georgia, serif';
+      ctx.fillText(data.wetonName, W / 2, cardY + 277);
+
+      // Neptu Breakdown
+      ctx.fillStyle = '#4A433B';
+      ctx.font = '600 27px sans-serif';
+      ctx.fillText(data.neptuText, W / 2, cardY + 365);
+
+      // Quote Box (Bilingual: Javanese Primary + Dimmed Indonesian Translation)
+      ctx.fillStyle = '#EFE7D6';
+      roundRect(ctx, cardX + 45, cardY + 585, cardW - 90, 405, 24);
+      ctx.fill();
+
+      ctx.fillStyle = '#A67C1E';
+      ctx.font = 'bold 23px sans-serif';
+      ctx.fillText('✦ PITUTUR NYI LIMBUK ✦', W / 2, cardY + 632);
+
+      // Javanese Quote
+      ctx.fillStyle = '#1E1A15';
+      ctx.font = 'bold 27px Georgia, serif';
+      const afterJawaY = wrapText(ctx, `“${data.quoteJawa}”`, W / 2, cardY + 680, cardW - 140, 36);
+
+      // Subtle Divider inside Quote Box
+      ctx.strokeStyle = 'rgba(166, 124, 30, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cardX + 140, afterJawaY + 6);
+      ctx.lineTo(cardX + cardW - 140, afterJawaY + 6);
+      ctx.stroke();
+
+      // Dimmed Indonesian Translation (without "Terjemahan:" prefix)
+      ctx.fillStyle = 'rgba(92, 82, 70, 0.68)';
+      ctx.font = 'italic 23px Georgia, serif';
+      wrapText(ctx, `“${data.quoteId}”`, W / 2, afterJawaY + 38, cardW - 145, 31);
+
+      // 6. Footer Branding
+      ctx.fillStyle = '#D4AF37';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.fillText('GUYON WETON • Nguri-uri Budaya Jawa', W / 2, 1775);
+
+      ctx.fillStyle = 'rgba(250, 246, 238, 0.7)';
+      ctx.font = '24px sans-serif';
+      ctx.fillText('Kagem hiburan & refleksi diri • Mboten sah tegang, Ndoro!', W / 2, 1820);
+    }
+
+    function drawLimbukOnCanvas(ctx, centerX, centerY, scale) {
+      ctx.save();
+      ctx.translate(centerX - 130 * scale, centerY - 140 * scale);
+      ctx.scale(scale, scale);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(212, 175, 55, 0.25)';
+      ctx.beginPath();
+      ctx.ellipse(130, 264, 52, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sampur Left
+      ctx.fillStyle = '#D4AF37';
+      ctx.strokeStyle = '#12110F';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(102, 135);
+      ctx.bezierCurveTo(72, 145, 42, 152, 24, 142);
+      ctx.bezierCurveTo(18, 162, 34, 176, 56, 172);
+      ctx.bezierCurveTo(78, 168, 94, 155, 108, 148);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Sampur Right
+      ctx.fillStyle = '#E5C158';
+      ctx.beginPath();
+      ctx.moveTo(158, 136);
+      ctx.bezierCurveTo(182, 146, 206, 132, 218, 104);
+      ctx.bezierCurveTo(228, 116, 232, 136, 224, 148);
+      ctx.bezierCurveTo(216, 144, 214, 134, 212, 124);
+      ctx.bezierCurveTo(198, 148, 178, 158, 152, 148);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Sanggul
+      ctx.fillStyle = '#1C1917';
+      ctx.beginPath();
+      ctx.arc(96, 76, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Tusuk Konde
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(94, 68);
+      ctx.lineTo(72, 42);
+      ctx.stroke();
+      ctx.fillStyle = '#D4AF37';
+      ctx.beginPath();
+      ctx.arc(70, 40, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Melati
+      ctx.fillStyle = '#FFFDF7';
+      [[84, 84], [88, 92], [95, 97]].forEach(([mx, my]) => {
+        ctx.beginPath();
+        ctx.arc(mx, my, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Jarik Skirt
+      ctx.fillStyle = '#2B2118';
+      ctx.strokeStyle = '#12110F';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(92, 174);
+      ctx.bezierCurveTo(88, 206, 94, 238, 102, 256);
+      ctx.lineTo(156, 256);
+      ctx.bezierCurveTo(164, 238, 168, 206, 164, 174);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Gold Stripe on Jarik
+      ctx.fillStyle = '#141414';
+      ctx.fillRect(123, 175, 9, 80);
+      ctx.fillStyle = '#D4AF37';
+      ctx.fillRect(132, 175, 6, 80);
+
+      // Kebaya Hitam
+      ctx.fillStyle = '#181715';
+      ctx.beginPath();
+      ctx.moveTo(98, 118);
+      ctx.bezierCurveTo(88, 134, 84, 162, 86, 184);
+      ctx.lineTo(128, 190);
+      ctx.lineTo(170, 184);
+      ctx.bezierCurveTo(172, 162, 168, 134, 158, 118);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Gold Trim & Sequins
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(114, 118); ctx.lineTo(114, 188);
+      ctx.moveTo(142, 118); ctx.lineTo(142, 188);
+      ctx.stroke();
+
+      ctx.fillStyle = '#F6DC7A';
+      for (let sy = 126; sy <= 176; sy += 10) {
+        ctx.beginPath(); ctx.arc(110, sy, 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(146, sy, 1.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Waist Belt
+      ctx.fillStyle = '#D4AF37';
+      ctx.fillRect(92, 163, 72, 8);
+
+      // Arms & Hands
+      ctx.strokeStyle = '#181715';
+      ctx.lineWidth = 15;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(158, 122);
+      ctx.quadraticCurveTo(185, 120, 206, 98);
+      ctx.stroke();
+
+      ctx.fillStyle = '#F8C8A8';
+      ctx.beginPath(); ctx.arc(121, 140, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(210, 92, 7, 0, Math.PI * 2); ctx.fill();
+
+      // Head
+      ctx.fillStyle = '#F8C8A8';
+      ctx.strokeStyle = '#12110F';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(128, 84, 34, 30, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Hair
+      ctx.fillStyle = '#1C1917';
+      ctx.beginPath();
+      ctx.arc(128, 76, 33, Math.PI, 0, false);
+      ctx.fill();
+
+      // Eyes & Smile
+      ctx.fillStyle = '#1C1917';
+      ctx.beginPath(); ctx.arc(115, 83, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(141, 83, 4, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = 'rgba(242, 139, 130, 0.65)';
+      ctx.beginPath(); ctx.ellipse(106, 91, 5.5, 3, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(150, 91, 5.5, 3, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = '#1C1917';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(128, 92, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currentY = y;
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currentY);
+          line = words[n] + ' ';
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currentY);
+      return currentY;
+    }
+
+    function showIgFeedback(msg) {
+      const el = document.getElementById('igModalFeedback');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function downloadIgImage() {
+      const canvas = document.getElementById('igStoryCanvas');
+      const link = document.createElement('a');
+      link.download = `Guyon-Weton-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showIgFeedback('Sampun tersimpan, Ndoro! Monggo dipun-unggah wonten Instagram Story panjenengan.');
+    }
+
+    async function shareIgNative() {
+      const canvas = document.getElementById('igStoryCanvas');
+      canvas.toBlob(async (blob) => {
+        if (!blob) {
+          downloadIgImage();
+          return;
+        }
+        const file = new File([blob], 'guyon-weton-story.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Guyon Weton',
+              text: 'Cek hasil weton kula wonten Guyon Weton!'
+            });
+            showIgFeedback('Matur nuwun sampun mbagekaken, Ndoro!');
+          } catch (err) {
+            if (err.name !== 'AbortError') {
+              downloadIgImage();
+            }
+          }
+        } else {
+          // Fallback on desktop or unsupported browsers: auto download + instruction
+          downloadIgImage();
+          showIgFeedback('Browser punika dereng ndhukung share langsung—gambar sampun otomatis kasimpen (.PNG) kagem dipun-upload manual ke IG Story!');
+        }
+      }, 'image/png');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Pastikan seluruh skrip berjalan setelah halaman selesai dimuat
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
