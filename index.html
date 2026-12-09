@@ -1804,7 +1804,7 @@
      * 5. HTML5 CANVAS 9:16 INSTAGRAM STORY GENERATOR & SHARE
      * =========================================================================
      */
-    function openIgModal() {
+    async function openIgModal() {
       if (!currentSharePayload) return;
       const modal = document.getElementById('igModal');
       const feedback = document.getElementById('igModalFeedback');
@@ -1817,7 +1817,7 @@
       document.getElementById('igModal').classList.add('hidden');
     }
 
-    function renderIgStoryCanvas(data) {
+    async function renderIgStoryCanvas(data) {
       const canvas = document.getElementById('igStoryCanvas');
       const ctx = canvas.getContext('2d');
       const W = 1080;
@@ -1871,8 +1871,22 @@
       ctx.lineTo(W - 220, 245);
       ctx.stroke();
 
-      // 4. Draw Chibi Nyi Limbuk Vector Illustration on Canvas
-      drawLimbukOnCanvas(ctx, W / 2, 430, 1.38);
+// 4. GANTI drawLimbukOnCanvas(...) DENGAN GAMBAR ./limbuk.png
+      await new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const size = 420;
+          ctx.drawImage(img, (W - size) / 2, 245, size, size);
+          resolve();
+        };
+        img.onerror = () => {
+          // Cadangan jika gambar gagal dimuat
+          drawLimbukOnCanvas(ctx, W / 2, 430, 1.38);
+          resolve();
+        };
+        img.src = './limbuk.png';
+      });
 
       // 5. Parchment Result Card
       const cardX = 100;
